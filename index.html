@@ -272,17 +272,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   <div class="auth-card">
     <span class="icon-big">🏆</span>
     <h1>NEET PG 2026</h1>
-    <div class="subtitle">Sign in with Google to sync your data<br>to Google Drive across all devices</div>
+    <div class="subtitle">Sign in with Google to save your progress<br>Data stored locally + Google Drive backup</div>
     <div class="auth-features">
-      <span class="auth-feat">☁️ Auto-sync every 30s</span>
-      <span class="auth-feat">🔒 Private app folder</span>
+      <span class="auth-feat">☁️ Auto-sync</span>
+      <span class="auth-feat">🔒 Private</span>
       <span class="auth-feat">📱 Any device</span>
     </div>
     <button class="auth-btn" id="authGoogleBtn" onclick="handleGoogleSignIn()">
       <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-      Sign in with Google Drive
+      Sign in with Google
     </button>
-    <button class="auth-btn offline-btn" onclick="goOffline()">📴 Continue Offline</button>
+    <button class="auth-btn offline-btn" onclick="goOffline()">📴 Continue Offline (Local Only)</button>
     <div class="auth-msg" id="authMsg"></div>
   </div>
 </div>
@@ -290,9 +290,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 <!-- USER BAR -->
 <div class="user-bar hidden" id="userBar">
   <div class="user-info"><img class="user-avatar" id="userAvatar" src="" style="display:none"><span class="user-name" id="userName">...</span></div>
-  <div class="sync-pill synced" id="syncPill">☁️ Synced</div>
+  <div class="sync-pill synced" id="syncPill">💾 Local</div>
   <div class="user-actions">
-    <button class="user-btn" onclick="forceDriveSync()">🔄</button>
+    <button class="user-btn" onclick="forceDriveSync()">🔄 Sync</button>
     <button class="user-btn logout" onclick="handleLogout()">Logout</button>
   </div>
 </div>
@@ -341,7 +341,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   <div class="motivation-box"><div class="quote-text" id="quoteText">"Loading..."</div><div class="quote-source" id="quoteSource"></div><button class="btn btn-blue btn-small" onclick="newQuote()" style="margin-top:8px">✨ New</button></div>
   <div class="card"><h3>📋 Today's Checklist</h3><div class="checklist-progress-bar"><div class="checklist-progress-fill" id="checkFill" style="width:0%"></div></div><div style="font-size:9px;color:#6060a0;text-align:right;margin-bottom:6px" id="checkCount">0/10</div><div id="todayChecklist"></div><button class="btn btn-green btn-small" onclick="resetChecklist()" style="margin-top:6px">🔄 Reset</button></div>
   <div class="card"><h3>🎯 GT Milestones</h3><div style="font-size:11px;color:#c0c0e0;line-height:2.1"><div>🔵 #1-3: <span style="color:#4fc3f7">400-480</span></div><div>🟡 #4-5: <span style="color:#ffcc02">480-530</span></div><div>🟠 #6-8: <span style="color:#ff9800">530-590</span></div><div>🔴 #9-11: <span style="color:#ef5350">590-640</span></div><div>🏆 #12+: <span style="color:#66bb6a">640+</span></div></div></div>
-  <div class="card"><h3>💾 Backup</h3><p style="font-size:10px;color:#6060a0;margin-bottom:8px">Auto-syncs to Google Drive. Manual backup below.</p><button class="btn btn-blue btn-small" onclick="exportData()">📤 Export</button><button class="btn btn-green btn-small" onclick="document.getElementById('importFile').click()">📥 Import</button><input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)"></div>
+  <div class="card"><h3>💾 Backup</h3><p style="font-size:10px;color:#6060a0;margin-bottom:8px">Export/Import your data as JSON file</p><button class="btn btn-blue btn-small" onclick="exportData()">📤 Export</button><button class="btn btn-green btn-small" onclick="document.getElementById('importFile').click()">📥 Import</button><input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)"></div>
 </div>
 
 <!-- TIMER -->
@@ -355,80 +355,138 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 <!-- TIMETABLE -->
 <div class="section" id="timetable"><div class="card"><h3>📅 PHASE 1 <span class="phase-badge phase1">Feb 26–Apr 29</span></h3><div id="phase1Weeks"></div></div><div class="card"><h3>📅 PHASE 2 <span class="phase-badge phase2">Apr 30–May 9</span></h3><div id="phase2Weeks"></div></div><div class="card"><h3>📅 PHASE 3 <span class="phase-badge phase3">May 12–15</span></h3><div id="phase3Weeks"></div></div><div class="card" id="neetPhaseCard" style="display:none"><h3>📅 POST-INICET→NEET <span class="phase-badge" style="background:#2a0a2a;color:#ce93d8">May 17–Aug 30</span></h3><div id="neetPhaseWeeks"></div></div></div>
 
-<!-- DAILY --><div class="section" id="daily"><div class="card"><h3>⏰ Weekday</h3><div id="weekdaySchedule"></div></div><div class="card"><h3>🔄 Saturday</h3><div id="satScheduleView"></div></div><div class="card"><h3>📝 Sunday GT</h3><div id="sunScheduleView"></div></div></div>
+<!-- DAILY -->
+<div class="section" id="daily"><div class="card"><h3>⏰ Weekday</h3><div id="weekdaySchedule"></div></div><div class="card"><h3>🔄 Saturday</h3><div id="satScheduleView"></div></div><div class="card"><h3>📝 Sunday GT</h3><div id="sunScheduleView"></div></div></div>
 
-<!-- SATURDAY --><div class="section" id="saturday"><div class="weak-section"><h3>⚡ GT Weak → Adapt</h3><select class="weak-select" id="gtNumber" style="margin-bottom:8px"><option value="">Select GT</option></select><div class="weak-row"><div class="weak-number">1</div><select class="weak-select" id="weak1"><option value="">Weakest</option></select></div><div class="weak-row"><div class="weak-number">2</div><select class="weak-select" id="weak2"><option value="">2nd</option></select></div><div class="weak-row"><div class="weak-number">3</div><select class="weak-select" id="weak3"><option value="">3rd</option></select></div><button class="btn" onclick="generateSaturdayPlan()">⚡ Generate</button></div><div class="modified-plan" id="modifiedPlan"><h4>📅 Modified Saturday</h4><div id="modPlanContent"></div></div><div class="card"><h3>📜 History</h3><div id="satHistory" style="font-size:11px;color:#6060a0">None</div></div></div>
+<!-- SATURDAY -->
+<div class="section" id="saturday"><div class="weak-section"><h3>⚡ GT Weak → Adapt</h3><select class="weak-select" id="gtNumber" style="margin-bottom:8px"><option value="">Select GT</option></select><div class="weak-row"><div class="weak-number">1</div><select class="weak-select" id="weak1"><option value="">Weakest</option></select></div><div class="weak-row"><div class="weak-number">2</div><select class="weak-select" id="weak2"><option value="">2nd</option></select></div><div class="weak-row"><div class="weak-number">3</div><select class="weak-select" id="weak3"><option value="">3rd</option></select></div><button class="btn" onclick="generateSaturdayPlan()">⚡ Generate</button></div><div class="modified-plan" id="modifiedPlan"><h4>📅 Modified Saturday</h4><div id="modPlanContent"></div></div><div class="card"><h3>📜 History</h3><div id="satHistory" style="font-size:11px;color:#6060a0">None</div></div></div>
 
-<!-- GT --><div class="section" id="gttracker"><div class="card"><h3>📝 GT Scores (/800)</h3><div class="gt-grid" id="gtGrid"></div></div><div class="card"><h3>📈 Trend</h3><div id="scoreTrend" style="display:flex;align-items:flex-end;gap:5px;height:110px"></div></div><div class="card"><h3>📊 Subject-wise</h3><div class="perf-table-wrap"><table class="perf-table"><thead><tr><th>Subj</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead><tbody id="perfBody"></tbody></table></div></div></div>
+<!-- GT -->
+<div class="section" id="gttracker"><div class="card"><h3>📝 GT Scores (/800)</h3><div class="gt-grid" id="gtGrid"></div></div><div class="card"><h3>📈 Trend</h3><div id="scoreTrend" style="display:flex;align-items:flex-end;gap:5px;height:110px"></div></div><div class="card"><h3>📊 Subject-wise</h3><div class="perf-table-wrap"><table class="perf-table"><thead><tr><th>Subj</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead><tbody id="perfBody"></tbody></table></div></div></div>
 
-<!-- SUBJECTS --><div class="section" id="subjects"><div class="card"><h3>📚 Progress</h3><div style="display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap;font-size:9px"><span>⬜<span id="cNot">0</span></span><span style="color:#4fc3f7">🔵<span id="cLight">0</span></span><span style="color:#66bb6a">🟢<span id="cDone">0</span></span><span style="color:#ffcc02">🟡<span id="cMaster">0</span></span></div><div class="progress-bar" style="height:5px;margin-bottom:10px"><div class="progress-fill" id="overallProg" style="width:0%"></div></div><div class="subject-grid" id="subjectGrid"></div></div></div>
+<!-- SUBJECTS -->
+<div class="section" id="subjects"><div class="card"><h3>📚 Progress</h3><div style="display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap;font-size:9px"><span>⬜<span id="cNot">0</span></span><span style="color:#4fc3f7">🔵<span id="cLight">0</span></span><span style="color:#66bb6a">🟢<span id="cDone">0</span></span><span style="color:#ffcc02">🟡<span id="cMaster">0</span></span></div><div class="progress-bar" style="height:5px;margin-bottom:10px"><div class="progress-fill" id="overallProg" style="width:0%"></div></div><div class="subject-grid" id="subjectGrid"></div></div></div>
 
-<!-- ERRORS --><div class="section" id="errorlog"><div class="card"><h3>❌ Log Errors</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px"><select class="weak-select" id="errorGT"><option value="">GT#</option></select><select class="weak-select" id="errorSubject"><option value="">Subject</option></select></div><select class="weak-select" id="errorType" style="margin-bottom:5px"><option value="">Error Type</option><option>Didn't know topic</option><option>Knew but couldn't recall</option><option>Conceptual confusion</option><option>Silly mistake</option><option>Two close options</option></select><input type="text" class="score-input" id="errorTopic" placeholder="Topic"><input type="text" class="score-input" id="errorNote" placeholder="Key point"><button class="btn" onclick="addError()">➕ Add</button></div><div class="error-filter-row" id="errorFilters"></div><div id="errorList"></div></div>
+<!-- ERRORS -->
+<div class="section" id="errorlog"><div class="card"><h3>❌ Log Errors</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px"><select class="weak-select" id="errorGT"><option value="">GT#</option></select><select class="weak-select" id="errorSubject"><option value="">Subject</option></select></div><select class="weak-select" id="errorType" style="margin-bottom:5px"><option value="">Error Type</option><option>Didn't know topic</option><option>Knew but couldn't recall</option><option>Conceptual confusion</option><option>Silly mistake</option><option>Two close options</option></select><input type="text" class="score-input" id="errorTopic" placeholder="Topic"><input type="text" class="score-input" id="errorNote" placeholder="Key point"><button class="btn" onclick="addError()">➕ Add</button></div><div class="error-filter-row" id="errorFilters"></div><div id="errorList"></div></div>
 
-<!-- REVISION --><div class="section" id="revision"><div class="card"><h3>🧠 Priority</h3><div class="tier-box tier1"><div class="tier-title">🔴 TIER 1 — Every Sat</div><div class="tier-items">💉 Pharma · 🔬 Path · 💊 Med</div></div><div class="tier-box tier2"><div class="tier-title">🟡 TIER 2 — Alt Sat</div><div class="tier-items">🦠 Micro · 🦴 Anat · 🏥 PSM · 🫀 Physio</div></div><div class="tier-box tier3"><div class="tier-title">🟢 TIER 3 — 3rd Sat</div><div class="tier-items">🧬 Biochem · ⚖️ FMT · 👶 Peds · Shorts</div></div></div><div class="card"><h3>🏆 Rules</h3><div style="font-size:11px;color:#c0c0e0;line-height:2.1"><div>😴 7+ hrs sleep</div><div>🔄 Never skip Sat revision</div><div>📝 Never skip Sun GT</div><div>💉 Pharma 30min daily</div><div>🔁 Active recall > reading</div><div>❌ Review every wrong Q×2</div><div>🚫 No new topics last 10d</div></div></div></div>
-
-<!-- Google Identity Services -->
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+<!-- REVISION -->
+<div class="section" id="revision"><div class="card"><h3>🧠 Priority</h3><div class="tier-box tier1"><div class="tier-title">🔴 TIER 1 — Every Sat</div><div class="tier-items">💉 Pharma · 🔬 Path · 💊 Med</div></div><div class="tier-box tier2"><div class="tier-title">🟡 TIER 2 — Alt Sat</div><div class="tier-items">🦠 Micro · 🦴 Anat · 🏥 PSM · 🫀 Physio</div></div><div class="tier-box tier3"><div class="tier-title">🟢 TIER 3 — 3rd Sat</div><div class="tier-items">🧬 Biochem · ⚖️ FMT · 👶 Peds · Shorts</div></div></div><div class="card"><h3>🏆 Rules</h3><div style="font-size:11px;color:#c0c0e0;line-height:2.1"><div>😴 7+ hrs sleep</div><div>🔄 Never skip Sat revision</div><div>📝 Never skip Sun GT</div><div>💉 Pharma 30min daily</div><div>🔁 Active recall > reading</div><div>❌ Review every wrong Q×2</div><div>🚫 No new topics last 10d</div></div></div></div>
 
 <script>
 // =============================================
-// ========= GOOGLE DRIVE SYNC ENGINE =========
+// GOOGLE SIGN-IN (Using Google Identity Services)
 // =============================================
-
-// ⚠️ REPLACE THIS with your Google Cloud OAuth Client ID
-const GOOGLE_CLIENT_ID = 'YOUR_CLIENT_ID_HERE';
-const DRIVE_FILE_NAME = 'neetpg2026_data.json';
-const SYNC_INTERVAL = 30000; // 30 seconds
-const SCOPES = 'https://www.googleapis.com/auth/drive.appdata';
+const GOOGLE_CLIENT_ID = '51697920397-6i6jbrk0i3rfsb8vian98ssee9ns6kbh.apps.googleusercontent.com';
+const DRIVE_FILE_NAME = 'neetpg2026_studyplan_data.json';
+const SYNC_INTERVAL = 30000;
 
 let gToken = null;
 let driveFileId = null;
 let isOffline = false;
 let syncTimer = null;
-let lastDriveSave = 0;
 let dataDirty = false;
 let userProfile = null;
+let gisLoaded = false;
+let tokenClient = null;
 
-// --- Google Auth ---
+// Wait for GIS library to load
+function initGIS() {
+  if (typeof google !== 'undefined' && google.accounts && google.accounts.oauth2) {
+    gisLoaded = true;
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID,
+      scope: 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email',
+      callback: handleTokenResponse,
+      error_callback: handleTokenError,
+    });
+    // Check if we have a saved session
+    const savedToken = localStorage.getItem('np_gtoken');
+    if (savedToken) {
+      gToken = savedToken;
+      tryAutoLogin();
+    }
+  } else {
+    setTimeout(initGIS, 500);
+  }
+}
+
+async function tryAutoLogin() {
+  try {
+    const res = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
+      headers: { 'Authorization': 'Bearer ' + gToken }
+    });
+    if (res.ok) {
+      userProfile = await res.json();
+      await loadFromDrive();
+      enterApp();
+    } else {
+      // Token expired
+      gToken = null;
+      localStorage.removeItem('np_gtoken');
+    }
+  } catch (e) {
+    gToken = null;
+    localStorage.removeItem('np_gtoken');
+  }
+}
+
 function handleGoogleSignIn() {
+  if (!gisLoaded || !tokenClient) {
+    setAuthMsg('Google SDK loading... Try again in 2 seconds.', 'info');
+    initGIS();
+    return;
+  }
   const btn = document.getElementById('authGoogleBtn');
   btn.disabled = true;
   btn.innerHTML = '<span class="auth-spinner"></span> Connecting...';
-  setAuthMsg('', 'info');
-
+  setAuthMsg('Opening Google sign-in popup...', 'info');
   try {
-    const client = google.accounts.oauth2.initTokenClient({
-      client_id: 51697920397-6i6jbrk0i3rfsb8vian98ssee9ns6kbh.apps.googleusercontent.com,
-      scope: SCOPES + ' https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email',
-      callback: async (response) => {
-        if (response.error) {
-          setAuthMsg('Auth failed: ' + response.error, 'error');
-          resetAuthBtn();
-          return;
-        }
-        gToken = response.access_token;
-        localStorage.setItem('np_gtoken', gToken);
-        btn.innerHTML = '<span class="auth-spinner"></span> Loading data...';
-        await fetchUserProfile();
-        await loadFromDrive();
-        enterApp();
-      },
-      error_callback: (err) => {
-        setAuthMsg('Sign-in cancelled or failed', 'error');
-        resetAuthBtn();
-      }
-    });
-    client.requestAccessToken();
+    tokenClient.requestAccessToken({ prompt: 'consent' });
   } catch (e) {
-    setAuthMsg('Google SDK not loaded. Check internet.', 'error');
+    setAuthMsg('Failed to open sign-in: ' + e.message, 'error');
     resetAuthBtn();
   }
+}
+
+async function handleTokenResponse(response) {
+  if (response.error) {
+    setAuthMsg('Auth error: ' + (response.error_description || response.error), 'error');
+    resetAuthBtn();
+    return;
+  }
+  gToken = response.access_token;
+  localStorage.setItem('np_gtoken', gToken);
+  
+  const btn = document.getElementById('authGoogleBtn');
+  btn.innerHTML = '<span class="auth-spinner"></span> Loading your data...';
+  setAuthMsg('Signed in! Loading data from Drive...', 'success');
+  
+  try {
+    await fetchUserProfile();
+    await loadFromDrive();
+    enterApp();
+  } catch (e) {
+    setAuthMsg('Error loading data: ' + e.message, 'error');
+    // Still enter app with local data
+    enterApp();
+  }
+}
+
+function handleTokenError(err) {
+  console.error('Token error:', err);
+  if (err.type === 'popup_closed') {
+    setAuthMsg('Sign-in popup was closed. Try again.', 'info');
+  } else {
+    setAuthMsg('Sign-in failed. Try again or use offline mode.', 'error');
+  }
+  resetAuthBtn();
 }
 
 function resetAuthBtn() {
   const btn = document.getElementById('authGoogleBtn');
   btn.disabled = false;
-  btn.innerHTML = '<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg> Sign in with Google Drive';
+  btn.innerHTML = '<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg> Sign in with Google';
 }
 
 async function fetchUserProfile() {
@@ -437,11 +495,12 @@ async function fetchUserProfile() {
       headers: { 'Authorization': 'Bearer ' + gToken }
     });
     if (res.ok) userProfile = await res.json();
-  } catch (e) { }
+  } catch (e) { console.log('Profile fetch error:', e); }
 }
 
 function goOffline() {
   isOffline = true;
+  loadLocal();
   enterApp();
 }
 
@@ -449,14 +508,20 @@ function enterApp() {
   document.getElementById('authOverlay').classList.add('hidden');
   document.getElementById('userBar').classList.remove('hidden');
   if (isOffline) {
-    document.getElementById('userName').textContent = '📴 Offline';
-    setSyncPill('offline', '💾 Local');
+    document.getElementById('userName').textContent = '📴 Offline Mode';
+    setSyncPill('offline', '💾 Local Only');
   } else if (userProfile) {
-    document.getElementById('userName').textContent = userProfile.name || userProfile.email;
+    document.getElementById('userName').textContent = userProfile.name || userProfile.email || 'User';
     if (userProfile.picture) {
       const av = document.getElementById('userAvatar');
-      av.src = userProfile.picture; av.style.display = 'inline';
+      av.src = userProfile.picture;
+      av.style.display = 'inline';
+      av.onerror = () => { av.style.display = 'none'; };
     }
+    setSyncPill('synced', '☁️ Synced');
+    startAutoSync();
+  } else {
+    document.getElementById('userName').textContent = '👤 Signed In';
     setSyncPill('synced', '☁️ Synced');
     startAutoSync();
   }
@@ -464,39 +529,53 @@ function enterApp() {
 }
 
 function handleLogout() {
-  if (!confirm('Logout? Data stays on Drive.')) return;
-  if (gToken) google.accounts.oauth2.revoke(gToken, () => { });
+  if (!confirm('Logout? Your data is saved locally and on Drive.')) return;
+  if (gToken) {
+    try { google.accounts.oauth2.revoke(gToken, () => {}); } catch(e) {}
+  }
   gToken = null; driveFileId = null; userProfile = null; isOffline = false;
   localStorage.removeItem('np_gtoken');
   clearInterval(syncTimer);
   document.getElementById('authOverlay').classList.remove('hidden');
   document.getElementById('userBar').classList.add('hidden');
   document.getElementById('userAvatar').style.display = 'none';
+  resetAuthBtn();
 }
 
-function setAuthMsg(m, t) { const e = document.getElementById('authMsg'); e.textContent = m; e.className = 'auth-msg ' + t; }
+function setAuthMsg(m, t) {
+  const e = document.getElementById('authMsg');
+  e.textContent = m;
+  e.className = 'auth-msg ' + (t || '');
+}
+
 function setSyncPill(type, text) {
   const p = document.getElementById('syncPill');
   p.className = 'sync-pill ' + type;
   p.textContent = text;
 }
 
-// --- Drive API helpers ---
+// =============================================
+// GOOGLE DRIVE API
+// =============================================
 async function driveAPI(url, opts = {}) {
   if (!gToken) return null;
-  const res = await fetch(url, {
-    ...opts,
-    headers: { 'Authorization': 'Bearer ' + gToken, ...(opts.headers || {}) }
-  });
-  if (res.status === 401) {
-    // Token expired — need re-auth
-    gToken = null;
-    localStorage.removeItem('np_gtoken');
-    setSyncPill('error', '🔑 Re-login needed');
-    toast('Session expired. Please re-login.', 'warning');
+  try {
+    const res = await fetch(url, {
+      ...opts,
+      headers: { 'Authorization': 'Bearer ' + gToken, ...(opts.headers || {}) }
+    });
+    if (res.status === 401) {
+      gToken = null;
+      localStorage.removeItem('np_gtoken');
+      setSyncPill('error', '🔑 Re-login needed');
+      return null;
+    }
+    return res;
+  } catch (e) {
+    console.error('Drive API error:', e);
+    setSyncPill('error', '⚠️ Network error');
     return null;
   }
-  return res;
 }
 
 async function findDriveFile() {
@@ -552,15 +631,15 @@ async function loadFromDrive() {
       if (cloud && cloud._saveTime) {
         const localTime = parseInt(localStorage.getItem('np_saveTime') || '0');
         if (cloud._saveTime >= localTime) {
-          // Cloud is newer or equal — use cloud
           Object.keys(S).forEach(k => {
             if (cloud[k] !== undefined) { S[k] = cloud[k]; localStorage.setItem('np_' + k, JSON.stringify(S[k])); }
           });
           localStorage.setItem('np_saveTime', String(cloud._saveTime));
+        } else {
+          loadLocal();
         }
       }
     } else {
-      // No file on Drive yet — load local and push
       loadLocal();
       await saveToDrive();
     }
@@ -585,7 +664,6 @@ async function saveToDrive() {
       driveFileId = await createDriveFile(payload);
     }
     localStorage.setItem('np_saveTime', String(now));
-    lastDriveSave = now;
     dataDirty = false;
     setSyncPill('synced', '☁️ Synced');
   } catch (e) {
@@ -604,21 +682,23 @@ function startAutoSync() {
 }
 
 async function forceDriveSync() {
-  if (isOffline) { toast('Offline mode', 'warning'); return; }
+  if (isOffline) { toast('Offline mode - data saved locally', 'warning'); return; }
   if (!gToken) { toast('Not signed in', 'warning'); return; }
   setSyncPill('syncing', '⏳ Syncing...');
   try {
     await saveToDrive();
     await loadFromDrive();
     renderAll();
-    toast('Synced! ☁️');
+    toast('Synced with Drive! ☁️');
   } catch (e) {
     toast('Sync failed', 'error');
     setSyncPill('error', '⚠️ Failed');
   }
 }
 
-// --- Local Storage ---
+// =============================================
+// LOCAL STORAGE
+// =============================================
 function loadLocal() {
   Object.keys(S).forEach(k => {
     try { const v = localStorage.getItem('np_' + k); if (v) S[k] = JSON.parse(v); } catch (e) { }
@@ -626,28 +706,40 @@ function loadLocal() {
 }
 
 function save(k) {
-  localStorage.setItem('np_' + k, JSON.stringify(S[k]));
-  localStorage.setItem('np_saveTime', String(Date.now()));
-  dataDirty = true;
+  try {
+    localStorage.setItem('np_' + k, JSON.stringify(S[k]));
+    localStorage.setItem('np_saveTime', String(Date.now()));
+    dataDirty = true;
+  } catch(e) { console.error('Save error:', e); }
 }
 
-// ===== MILD CLICK =====
-const AudioCtx = window.AudioContext || window.webkitAudioContext; let audioCtx;
+// =============================================
+// AUDIO
+// =============================================
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
 function playClick(t) {
   try {
-    if (!audioCtx) audioCtx = new AudioCtx(); const n = audioCtx.currentTime, g = audioCtx.createGain(), o = audioCtx.createOscillator(); g.connect(audioCtx.destination); o.connect(g); o.type = 'sine';
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const n = audioCtx.currentTime, g = audioCtx.createGain(), o = audioCtx.createOscillator();
+    g.connect(audioCtx.destination); o.connect(g); o.type = 'sine';
     if (t === 'check') { g.gain.setValueAtTime(.015, n); g.gain.exponentialRampToValueAtTime(.001, n + .02); o.frequency.setValueAtTime(700, n); o.start(n); o.stop(n + .02); }
     else if (t === 'done') { g.gain.setValueAtTime(.018, n); g.gain.setValueAtTime(.018, n + .05); g.gain.exponentialRampToValueAtTime(.001, n + .1); o.frequency.setValueAtTime(650, n); o.frequency.setValueAtTime(850, n + .05); o.start(n); o.stop(n + .1); }
     else { g.gain.setValueAtTime(.012, n); g.gain.exponentialRampToValueAtTime(.001, n + .03); o.frequency.setValueAtTime(500, n); o.start(n); o.stop(n + .03); }
   } catch (e) { }
 }
-document.addEventListener('click', e => { const el = e.target.closest('button,.tab-btn,.checklist-item,.exam-tab,.status-btn,.filter-btn,.week-header'); if (!el) return; el.matches('.checklist-item') ? playClick('check') : el.matches('.btn:not(.btn-small)') ? playClick('done') : playClick('tap'); }, true);
-document.addEventListener('change', e => { if (e.target.matches('select')) playClick('tap'); }, true);
+document.addEventListener('click', e => {
+  const el = e.target.closest('button,.tab-btn,.checklist-item,.exam-tab,.status-btn,.filter-btn,.week-header');
+  if (!el) return;
+  el.matches('.checklist-item') ? playClick('check') : el.matches('.btn:not(.btn-small)') ? playClick('done') : playClick('tap');
+}, true);
 
-// ===== DATA =====
+// =============================================
+// DATA
+// =============================================
 const SUBJECTS=[{n:"Anatomy",e:"🦴",c:"high",topics:"CN nuclei, Dural sinuses, TMJ, Brainstem syndromes, Auditory/visual pathways, Coronary circulation, Bronchopulmonary segments, Peritoneum, Perineum, Peripheral nerve injuries, Pharyngeal arches"},{n:"Physiology",e:"🫀",c:"high",note:"Read lightly",topics:"Muscle spindle, EEG/sleep, Ascending/descending tracts, ANS receptors, Cardiac cycle, O2 dissociation, GFR, Counter current"},{n:"Biochemistry",e:"🧬",c:"medium",topics:"Molecular biology, IEM, Sphingolipidoses, Glycogenoses, Rate limiting enzymes, Urea cycle, PCR, Vitamins, Porphyrias"},{n:"Pharmacology",e:"💉",c:"critical",note:"Read lightly",topics:"Anti-diabetic, TB drugs, Anti-epileptics, Anti-HTN, Anticoagulants, DOC infections, Clinical trials, Anticancer MOA"},{n:"Pathology",e:"🔬",c:"critical",topics:"Cell injury, Inflammation, Neoplasia IHC, Tumor markers, Hypersensitivity, Amyloidosis, Anemias, Leukemia, Coagulation, Vasculitis"},{n:"Microbiology",e:"🦠",c:"high",topics:"Culture media, MRSA, Complement, Streptococci, Hepatitis, HIV, Malaria, Sterilization"},{n:"Forensic Medicine",e:"⚖️",c:"medium",note:"Read lightly",topics:"IPC sections, Sexual offences, MTP Act, Poisoning, Rigor mortis, Firearm injuries"},{n:"Medicine",e:"💊",c:"critical",topics:"CHF/ECG, COPD/Asthma, CKD, Brainstem syndromes, Seizures, PFTs, HIV, IBD, Pheochromocytoma"},{n:"Surgery",e:"🔪",c:"critical",topics:"Burns/shock, Thyroid Ca, Renal stones, Colorectal Ca, Hernia, BPH, Breast Ca, Trauma"},{n:"OBG",e:"🤱",c:"high",topics:"PCOS, PIH/APH/PPH, Labor/partogram, GDM, Ectopic, Ovarian tumors, Contraception"},{n:"Pediatrics",e:"👶",c:"high",note:"Read lightly",topics:"Neonatal resuscitation, Jaundice, CHD, Immunization, SAM, Milestones"},{n:"PSM",e:"🏥",c:"high",topics:"Epidemiology, Screening, Biostatistics, NHP, Vaccines"},{n:"ENT",e:"👂",c:"medium",note:"Read lightly",topics:"Rinne/Weber, CSOM, Meniere, Ca larynx"},{n:"Ophthalmology",e:"👁️",c:"medium",topics:"Cataract, Glaucoma, DR, Retinoblastoma, Visual pathway"},{n:"Dermatology",e:"🩺",c:"medium",topics:"Psoriasis, Lichen planus, Pemphigus, Leprosy, SJS/TEN"},{n:"Orthopedics",e:"🦴O",c:"medium",note:"Read lightly",topics:"Fractures, Colles/Monteggia, Salter-Harris, DDH, Bone tumors"},{n:"Psychiatry",e:"🧠",c:"medium",topics:"Schizophrenia, Depression, OCD, Alcohol withdrawal, Psychopharmacology"},{n:"Radiology",e:"📡",c:"low",topics:"CXR, CT/MRI basics, Named signs"},{n:"Anesthesia",e:"💤",c:"low",topics:"Capnography, Mallampati, Muscle relaxants, CPR"}];
-const SNAMES=SUBJECTS.map(s=>s.n),STATUS_LABELS=["Not Started","Read Lightly","Completed","Mastered"],STATUS_CSS=["status-not","status-light","status-done","status-master"],TOTAL_MARKS=800;
-const QUOTES=[["The secret of getting ahead is getting started.","Mark Twain"],["Success is small efforts repeated daily.","Robert Collier"],["Don't watch the clock; keep going.","Sam Levenson"],["Top 500 is a decision.","You"],["Discipline < regret.",""],["Every master was once a disaster.","T. Harv Eker"],["Your future = what you do today.","Robert Kiyosaki"]];
+const SNAMES=SUBJECTS.map(s=>s.n),STATUS_LABELS=["Not Started","Read Lightly","Completed","Mastered"],STATUS_CSS=["status-not","status-light","status-done","status-master"];
+const QUOTES=[["The secret of getting ahead is getting started.","Mark Twain"],["Success is small efforts repeated daily.","Robert Collier"],["Don't watch the clock; keep going.","Sam Levenson"],["Top 500 is a decision.","You"],["Discipline < regret.",""],["Every master was once a disaster.","T. Harv Eker"],["Your future = what you do today.","Robert Kiyosaki"],["Medicine is learned by the bedside and not in the classroom.","William Osler"],["The best preparation for tomorrow is doing your best today.","H. Jackson Brown Jr."]];
 
 const TIMETABLE={phase1:[{week:1,start:'2026-02-26',end:'2026-03-01',title:'WEEK 1',focus:'Pathology',days:[{d:'2026-02-26',l:'THU 2/26',s1:'🔬 PATHOLOGY'},{d:'2026-02-27',l:'FRI 2/27',s1:'🔬 PATHOLOGY'}],sat:'Path revision',sun:'GT Practice'},{week:2,start:'2026-03-02',end:'2026-03-08',title:'WEEK 2',focus:'Pathology+Anatomy',days:[{d:'2026-03-02',l:'MON',s1:'🔬 PATHOLOGY'},{d:'2026-03-03',l:'TUE',s1:'🔬 PATHOLOGY'},{d:'2026-03-04',l:'WED',s1:'🔬 PATHOLOGY'},{d:'2026-03-05',l:'THU',s1:'🔬 PATHOLOGY'},{d:'2026-03-06',l:'FRI',s1:'🦴 ANATOMY'}],sat:'Path+Anat',sun:'GT'},{week:3,start:'2026-03-09',end:'2026-03-15',title:'WEEK 3',focus:'Anat+Biochem',days:[{d:'2026-03-09',l:'MON',s1:'🦴 ANATOMY'},{d:'2026-03-10',l:'TUE',s1:'🦴 ANATOMY'},{d:'2026-03-11',l:'WED',s1:'🧬 BIOCHEMISTRY'},{d:'2026-03-12',l:'THU',s1:'🧬 BIOCHEMISTRY'},{d:'2026-03-13',l:'FRI',s1:'🧬 BIOCHEMISTRY'}],sat:'Anat+Biochem',sun:'GT'},{week:4,start:'2026-03-16',end:'2026-03-22',title:'WEEK 4',focus:'Micro+Medicine',days:[{d:'2026-03-16',l:'MON',s1:'🦠 MICROBIOLOGY'},{d:'2026-03-17',l:'TUE',s1:'🦠 MICROBIOLOGY'},{d:'2026-03-18',l:'WED',s1:'🦠 MICROBIOLOGY'},{d:'2026-03-19',l:'THU',s1:'💊 MEDICINE'},{d:'2026-03-20',l:'FRI',s1:'💊 MEDICINE'}],sat:'Micro+Med',sun:'GT'},{week:5,start:'2026-03-23',end:'2026-03-29',title:'WEEK 5',focus:'Med+Surgery',days:[{d:'2026-03-23',l:'MON',s1:'💊 MEDICINE'},{d:'2026-03-24',l:'TUE',s1:'💊 MEDICINE'},{d:'2026-03-25',l:'WED',s1:'💊 MEDICINE'},{d:'2026-03-26',l:'THU',s1:'🔪 SURGERY'},{d:'2026-03-27',l:'FRI',s1:'🔪 SURGERY'}],sat:'Med+Surg',sun:'GT'},{week:6,start:'2026-03-30',end:'2026-04-05',title:'WEEK 6',focus:'Surgery+OBG',days:[{d:'2026-03-30',l:'MON',s1:'🔪 SURGERY'},{d:'2026-03-31',l:'TUE',s1:'🔪 SURGERY'},{d:'2026-04-01',l:'WED',s1:'🤱 OBG'},{d:'2026-04-02',l:'THU',s1:'🤱 OBG'},{d:'2026-04-03',l:'FRI',s1:'🤱 OBG'}],sat:'Surg+OBG',sun:'GT'},{week:7,start:'2026-04-06',end:'2026-04-12',title:'WEEK 7',focus:'Oph+ENT+PSM',days:[{d:'2026-04-06',l:'MON',s1:'👁️ OPHTHALMOLOGY'},{d:'2026-04-07',l:'TUE',s1:'👁️ OPHTHALMOLOGY'},{d:'2026-04-08',l:'WED',s1:'👂 ENT'},{d:'2026-04-09',l:'THU',s1:'👂 ENT'},{d:'2026-04-10',l:'FRI',s1:'🏥 PSM'}],sat:'Oph+ENT+PSM',sun:'GT'},{week:8,start:'2026-04-13',end:'2026-04-19',title:'WEEK 8',focus:'PSM+Derm+Psych',days:[{d:'2026-04-13',l:'MON',s1:'🏥 PSM'},{d:'2026-04-14',l:'TUE',s1:'🏥 PSM'},{d:'2026-04-15',l:'WED',s1:'🩺 DERMATOLOGY'},{d:'2026-04-16',l:'THU',s1:'🩺 DERMATOLOGY'},{d:'2026-04-17',l:'FRI',s1:'🧠 PSYCHIATRY'}],sat:'PSM+Derm+Psych',sun:'GT'},{week:9,start:'2026-04-20',end:'2026-04-29',title:'WEEK 9',focus:'Remaining',days:[{d:'2026-04-20',l:'MON',s1:'💤 ANES+📡 RADIO'},{d:'2026-04-21',l:'TUE',s1:'🫀 PHYSIOLOGY'},{d:'2026-04-22',l:'WED',s1:'🫀 PHYSIOLOGY'},{d:'2026-04-23',l:'THU',s1:'💉 PHARMACOLOGY'},{d:'2026-04-24',l:'FRI',s1:'💉 PHARMACOLOGY'},{d:'2026-04-25',l:'SAT',s1:'⚖️ FMT'},{d:'2026-04-28',l:'MON',s1:'👶 PEDIATRICS'},{d:'2026-04-29',l:'TUE',s1:'🦴O ORTHOPEDICS'}],sat:'Full rev',sun:'GT'}],phase2:[{week:10,start:'2026-04-30',end:'2026-05-09',title:'REVISION',focus:'All Subjects',days:[{d:'2026-04-30',l:'WED',s1:'🔬 PATH REV'},{d:'2026-05-01',l:'THU',s1:'🦴 ANAT+🧬 BIOCHEM'},{d:'2026-05-02',l:'FRI',s1:'🦠 MICRO+💊 MED'},{d:'2026-05-05',l:'MON',s1:'💊 MED+🔪 SURG'},{d:'2026-05-06',l:'TUE',s1:'🤱 OBG+👁️ OPH'},{d:'2026-05-07',l:'WED',s1:'👂 ENT+🏥 PSM'},{d:'2026-05-08',l:'THU',s1:'🩺 DERMA+🧠 PSYCH+SHORT'},{d:'2026-05-09',l:'FRI',s1:'📋 BUFFER/WEAK'}],sat:'Weak areas',sun:'GT'}],phase3:[{week:11,start:'2026-05-12',end:'2026-05-16',title:'FINAL→INICET',focus:'NO NEW TOPICS',days:[{d:'2026-05-12',l:'MON',s1:'🔬+🦴+🧬+🦠'},{d:'2026-05-13',l:'TUE',s1:'🫀+💉+⚖️'},{d:'2026-05-14',l:'WED',s1:'💊+🔪+🦴O+🤱+👶'},{d:'2026-05-15',l:'THU',s1:'👁️+👂+🏥+🩺+🧠+💤+📡'}],extra:[{l:'FRI MAY 16',desc:'🎯 INICET EXAM DAY! 🏆',exam:true}]}],neetPhase:[{week:12,start:'2026-05-19',end:'2026-06-01',title:'POST-INICET',focus:'Analysis+Restart',days:[{d:'2026-05-19',l:'MON',s1:'📊 Analysis'},{d:'2026-05-20',l:'TUE',s1:'💊+🔬'},{d:'2026-05-21',l:'WED',s1:'💊+🔪'},{d:'2026-05-22',l:'THU',s1:'💉+🤱'},{d:'2026-05-23',l:'FRI',s1:'🦴+🫀'}],sat:'Weak DEEP',sun:'GT#13'},{week:13,start:'2026-06-02',end:'2026-06-15',title:'NEET 3-4',focus:'Full Cycle',days:[{d:'2026-06-02',l:'MON',s1:'💊+🔬'},{d:'2026-06-03',l:'TUE',s1:'🔪+🤱'},{d:'2026-06-04',l:'WED',s1:'🦠 Full'},{d:'2026-06-05',l:'THU',s1:'🧬+🏥'},{d:'2026-06-06',l:'FRI',s1:'👶+Shorts'}],sat:'GT weak',sun:'GT#14'},{week:14,start:'2026-06-16',end:'2026-07-13',title:'NEET 5-8',focus:'Intensive',days:[{d:'2026-06-16',l:'Pattern',s1:'Mon-Med,Tue-Surg,Wed-OBG,Thu-Basics,Fri-Shorts'}],sat:'Tier1',sun:'GT#15-18'},{week:15,start:'2026-07-14',end:'2026-08-10',title:'FINAL MONTH',focus:'Pure Revision',days:[{d:'2026-07-14',l:'Pattern',s1:'2 subj/day+200 MCQs'}],sat:'3 weakest',sun:'GT#19-22'},{week:16,start:'2026-08-11',end:'2026-08-30',title:'FINAL 20D',focus:'Taper',days:[{d:'2026-08-11',l:'Aug 11-20',s1:'All 19 in 10d'},{d:'2026-08-21',l:'Aug 21-25',s1:'Tables+Values'},{d:'2026-08-26',l:'Aug 26-27',s1:'LIGHT only'},{d:'2026-08-28',l:'Aug 28',s1:'4hrs. Pack.'},{d:'2026-08-29',l:'Aug 29',s1:'2hrs max. Sleep 8:30PM'}],extra:[{l:'SAT AUG 30',desc:'🎯 NEET PG! 🏆🏆🏆',exam:true}]}]};
 const GT_DATES=['Mar 2','Mar 9','Mar 16','Mar 23','Mar 30','Apr 6','Apr 13','Apr 20','Apr 27','May 4','May 11','May 7','May 25','Jun 8','Jun 22','Jul 6','Jul 20','Aug 3','Aug 10','Aug 17'];
@@ -657,73 +749,470 @@ const SAT_SCHED=[{time:'7:30-8:30',title:'🌅 Wake',desc:'',start:7.5,end:8.5},
 const SUN_SCHED=[{time:'7:30-8:30',title:'🌅 Wake',desc:'',start:7.5,end:8.5},{time:'8:30-12:00',title:'📝 GT',desc:'200Q',start:8.5,end:12},{time:'12:30-2:30',title:'📊 Review',desc:'Wrong Qs',start:12.5,end:14.5},{time:'3:30-5:30',title:'📊 Errors',desc:'Log',start:15.5,end:17.5},{time:'6:00-8:00',title:'📋 Analysis',desc:'3 weak→Sat',start:18,end:20},{time:'8:30-10:30',title:'🔄 Rev',desc:'Notes',start:20.5,end:22.5},{time:'11:00-11:30',title:'📋 Plan',desc:'Next week',start:23,end:23.5},{time:'12:00 AM',title:'😴 Sleep',desc:'',start:24,end:24.5}];
 const CHECKLIST=["Woke by 7:30","Block 1","Block 2","Block 3","Block 4","50+ MCQs","Block 5","20 facts","Pharma 30m","Sleep by 12"];
 
-// ===== STATE =====
+// =============================================
+// STATE
+// =============================================
 let S={subjStatus:{},gtScores:{},perfScores:{},todayChecks:{},errors:[],sessions:[],satPlans:[],adaptations:{},streak:{count:0,best:0,last:null,weekDays:{}},timer:{running:false,start:null,elapsed:0,subj:'General'},activeExam:'inicet'};
 
-// ===== ALL RENDER + LOGIC FUNCTIONS =====
-function switchExam(x){S.activeExam=x;save('activeExam');document.getElementById('etInicet').className='exam-tab '+(x==='inicet'?'active-inicet':'inactive');document.getElementById('etNeet').className='exam-tab '+(x==='neet'?'active-neet':'inactive');document.getElementById('neetPhaseCard').style.display=x==='neet'?'block':'none';document.getElementById('examLabel').textContent=x==='inicet'?'INICET':'NEET PG';document.getElementById('journeyEndLabel').textContent=x==='inicet'?'May 16 🎯':'Aug 30 🎯';updateCountdown();renderGTGrid();}
-function autoDetectExam(){if(new Date()>new Date('2026-05-16')){S.activeExam='neet';save('activeExam');}switchExam(S.activeExam||'inicet');}
-function updateCountdown(){const t=S.activeExam==='neet'?new Date('2026-08-30T09:00:00+05:30'):new Date('2026-05-16T09:00:00+05:30'),n=new Date(),df=Math.max(0,t-n),d=Math.floor(df/864e5),h=Math.floor((df%864e5)/36e5),m=Math.floor((df%36e5)/6e4),s=Math.floor((df%6e4)/1e3);document.getElementById('countdownRow').innerHTML=`<div class="cd-box"><div class="cd-num">${String(d).padStart(2,'0')}</div><div class="cd-label">Days</div></div><div class="cd-sep">:</div><div class="cd-box"><div class="cd-num">${String(h).padStart(2,'0')}</div><div class="cd-label">Hrs</div></div><div class="cd-sep">:</div><div class="cd-box"><div class="cd-num">${String(m).padStart(2,'0')}</div><div class="cd-label">Min</div></div><div class="cd-sep">:</div><div class="cd-box"><div class="cd-num">${String(s).padStart(2,'0')}</div><div class="cd-label">Sec</div></div>`;document.getElementById('daysLeftStat').textContent=d;document.getElementById('daysLeftLabel').textContent=S.activeExam==='neet'?'To NEET':'To INICET';const js=new Date('2026-02-26'),p=Math.min(100,(Math.max(0,n-js)/(t-js))*100);document.getElementById('journeyFill').style.width=p+'%';document.getElementById('journeyPctLabel').textContent=p.toFixed(1)+'%';}
+// =============================================
+// APP LOGIC
+// =============================================
+function switchExam(x) {
+  S.activeExam = x; save('activeExam');
+  document.getElementById('etInicet').className = 'exam-tab ' + (x === 'inicet' ? 'active-inicet' : 'inactive');
+  document.getElementById('etNeet').className = 'exam-tab ' + (x === 'neet' ? 'active-neet' : 'inactive');
+  document.getElementById('neetPhaseCard').style.display = x === 'neet' ? 'block' : 'none';
+  document.getElementById('examLabel').textContent = x === 'inicet' ? 'INICET' : 'NEET PG';
+  document.getElementById('journeyEndLabel').textContent = x === 'inicet' ? 'May 16 🎯' : 'Aug 30 🎯';
+  updateCountdown(); renderGTGrid();
+}
 
-document.getElementById('navTabs').addEventListener('click',e=>{const b=e.target.closest('.tab-btn');if(!b)return;document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.section).classList.add('active');b.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});});
-let toastT;function toast(m,t='success'){const e=document.getElementById('toast');e.textContent=(t==='success'?'✅ ':t==='warning'?'⚠️ ':t==='info'?'ℹ️ ':'❌ ')+m;e.className='toast '+t;if(toastT)clearTimeout(toastT);e.classList.remove('show');void e.offsetWidth;e.classList.add('show');toastT=setTimeout(()=>e.classList.remove('show'),3000);}
-function newQuote(){const q=QUOTES[Math.floor(Math.random()*QUOTES.length)];document.getElementById('quoteText').textContent=`"${q[0]}"`;document.getElementById('quoteSource').textContent=q[1]?`— ${q[1]}`:'';}
+function autoDetectExam() {
+  if (new Date() > new Date('2026-05-16')) { S.activeExam = 'neet'; save('activeExam'); }
+  switchExam(S.activeExam || 'inicet');
+}
 
-function renderCurrentStudyBlock(){const c=document.getElementById('currentStudyBlock'),n=new Date(),hr=n.getHours()+n.getMinutes()/60,dow=n.getDay(),ts=n.toISOString().split('T')[0];let sc,dt;if(dow===0){sc=SUN_SCHED;dt='Sunday';}else if(dow===6){sc=SAT_SCHED;dt='Saturday';}else{sc=DAILY;dt='Weekday';}let cur=null,nxt=null;for(let i=0;i<sc.length;i++){if(hr>=sc[i].start&&hr<sc[i].end){cur=sc[i];nxt=sc[i+1]||null;break;}}let subj=null;['phase1','phase2','phase3','neetPhase'].forEach(p=>{(TIMETABLE[p]||[]).forEach(w=>{(w.days||[]).forEach(d=>{if(d.d===ts)subj=d.s1;});});});let sd=subj||'Check timetable';if(dow===6&&S.satPlans.length>0){const l=S.satPlans[0];sd=`🔴 ${l.w1}→${l.w2}→${l.w3}`;}if(dow===0)sd='📝 Grand Test Day';if(!cur&&!subj){c.innerHTML='';return;}let pp=0;if(cur)pp=Math.min(100,Math.max(0,((hr-cur.start)/(cur.end-cur.start))*100));c.innerHTML=`<div class="current-study-card"><div class="cs-header"><span class="cs-live">● LIVE</span><span class="cs-title">${dt}</span></div><div class="cs-subject">${sd}</div>${cur?`<div style="font-size:12px;color:#4fc3f7;font-weight:600">${cur.title}</div>${cur.desc?`<div class="cs-desc">${cur.desc}</div>`:''}<div class="cs-time">🕐 ${cur.time}</div><div class="cs-progress"><div class="cs-progress-fill" style="width:${pp}%"></div></div><div style="font-size:8px;color:#6060a0;text-align:right;margin-top:2px">${Math.round(pp)}%</div>`:''}${nxt?`<div class="cs-next">⏭ ${nxt.title} (${nxt.time})</div>`:''}</div>`;}
+function updateCountdown() {
+  const t = S.activeExam === 'neet' ? new Date('2026-08-30T09:00:00+05:30') : new Date('2026-05-16T09:00:00+05:30');
+  const n = new Date(), df = Math.max(0, t - n);
+  const d = Math.floor(df / 864e5), h = Math.floor((df % 864e5) / 36e5), m = Math.floor((df % 36e5) / 6e4), s = Math.floor((df % 6e4) / 1e3);
+  document.getElementById('countdownRow').innerHTML = `<div class="cd-box"><div class="cd-num">${String(d).padStart(2,'0')}</div><div class="cd-label">Days</div></div><div class="cd-sep">:</div><div class="cd-box"><div class="cd-num">${String(h).padStart(2,'0')}</div><div class="cd-label">Hrs</div></div><div class="cd-sep">:</div><div class="cd-box"><div class="cd-num">${String(m).padStart(2,'0')}</div><div class="cd-label">Min</div></div><div class="cd-sep">:</div><div class="cd-box"><div class="cd-num">${String(s).padStart(2,'0')}</div><div class="cd-label">Sec</div></div>`;
+  document.getElementById('daysLeftStat').textContent = d;
+  document.getElementById('daysLeftLabel').textContent = S.activeExam === 'neet' ? 'To NEET' : 'To INICET';
+  const js = new Date('2026-02-26'), p = Math.min(100, (Math.max(0, n - js) / (t - js)) * 100);
+  document.getElementById('journeyFill').style.width = p + '%';
+  document.getElementById('journeyPctLabel').textContent = p.toFixed(1) + '%';
+}
 
-function renderStreak(){document.getElementById('streakNumber').textContent=S.streak.count;document.getElementById('streakBest').textContent=`Best: ${S.streak.best}`;const w=document.getElementById('streakWeek');w.innerHTML='';const dn=['S','M','T','W','T','F','S'],n=new Date(),ws=new Date(n);ws.setDate(n.getDate()-n.getDay());for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(ws.getDate()+i);const ds=d.toDateString(),it=ds===n.toDateString(),dn2=S.streak.weekDays&&S.streak.weekDays[ds],ft=d>n&&!it;const el=document.createElement('div');el.className='streak-day '+(dn2?'done':it?'today':ft?'future':'missed');el.textContent=dn2?'✓':dn[i];w.appendChild(el);}}
-function markStreak(){const t=new Date().toDateString();if(S.streak.weekDays&&S.streak.weekDays[t])return;const y=new Date();y.setDate(y.getDate()-1);if(S.streak.last===y.toDateString())S.streak.count++;else if(S.streak.last!==t)S.streak.count=1;S.streak.last=t;if(S.streak.count>S.streak.best)S.streak.best=S.streak.count;if(!S.streak.weekDays)S.streak.weekDays={};S.streak.weekDays[t]=true;save('streak');renderStreak();}
-function renderChecklist(){const c=document.getElementById('todayChecklist');c.innerHTML='';let done=0;CHECKLIST.forEach((item,i)=>{const d=S.todayChecks[i];if(d)done++;const el=document.createElement('div');el.className='checklist-item'+(d?' done':'');el.onclick=()=>{S.todayChecks[i]=!S.todayChecks[i];save('todayChecks');renderChecklist();if(Object.values(S.todayChecks).filter(Boolean).length===CHECKLIST.length){markStreak();toast('🎉 Perfect Day!');playClick('done');}};el.innerHTML=`<div class="check-box">${d?'✓':''}</div><span class="check-text">${item}</span>`;c.appendChild(el);});document.getElementById('checkFill').style.width=Math.round((done/CHECKLIST.length)*100)+'%';document.getElementById('checkCount').textContent=`${done}/${CHECKLIST.length}`;}
-function resetChecklist(){S.todayChecks={};save('todayChecks');renderChecklist();toast('Reset!');}
+// NAV TABS
+document.getElementById('navTabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab-btn'); if (!b) return;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+  document.getElementById(b.dataset.section).classList.add('active');
+  b.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 
-let timerInt;function toggleTimer(){S.timer.running?pauseTimer():startTimer();}
-function startTimer(){S.timer.running=true;S.timer.start=Date.now()-(S.timer.elapsed||0);S.timer.subj=document.getElementById('timerSubject').value;save('timer');document.getElementById('timerStartBtn').textContent='⏸ Pause';document.getElementById('timerStartBtn').className='timer-btn pause';document.getElementById('timerDisplay').className='timer-display-large running';document.getElementById('timerSubjectTag').textContent='📖 '+S.timer.subj;timerInt=setInterval(updateTimerDisp,1000);}
-function pauseTimer(){S.timer.running=false;S.timer.elapsed=Date.now()-S.timer.start;save('timer');clearInterval(timerInt);document.getElementById('timerStartBtn').textContent='▶ Resume';document.getElementById('timerStartBtn').className='timer-btn start';document.getElementById('timerDisplay').className='timer-display-large paused';}
-function saveAndResetTimer(){const el=S.timer.running?Date.now()-S.timer.start:(S.timer.elapsed||0);if(el>60000){S.sessions.push({subj:S.timer.subj||'General',dur:el,date:new Date().toLocaleDateString(),ts:Date.now()});save('sessions');toast(`Saved ${Math.round(el/6e4)}m`);playClick('done');}S.timer={running:false,start:null,elapsed:0,subj:'General'};save('timer');clearInterval(timerInt);document.getElementById('timerDisplay').textContent='00:00:00';document.getElementById('timerDisplay').className='timer-display-large';document.getElementById('timerStartBtn').textContent='▶ Start';document.getElementById('timerStartBtn').className='timer-btn start';renderSessions();updateStudyHrs();}
-function updateTimerDisp(){const el=Date.now()-S.timer.start;const h=Math.floor(el/36e5),m=Math.floor((el%36e5)/6e4),s=Math.floor((el%6e4)/1e3);document.getElementById('timerDisplay').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
-function updateStudyHrs(){const td=new Date().toLocaleDateString();let ms=S.sessions.filter(s=>s.date===td).reduce((a,s)=>a+s.dur,0);if(S.timer.running&&S.timer.start)ms+=Date.now()-S.timer.start;const hrs=ms/36e5;document.getElementById('studyHrsStat').textContent=hrs.toFixed(1)+'h';document.getElementById('ringHours').textContent=hrs.toFixed(1)+'h';document.getElementById('ringFill').style.strokeDashoffset=263.9*(1-Math.min(1,hrs/12));}
-function renderSessions(){const td=new Date().toLocaleDateString(),ts=S.sessions.filter(s=>s.date===td),c=document.getElementById('todaySessions');if(!ts.length)c.innerHTML='<div style="color:#6060a0;text-align:center;padding:8px">No sessions</div>';else c.innerHTML=ts.map(s=>`<div style="display:flex;justify-content:space-between;padding:5px;background:#0e0e25;border-radius:7px;margin-bottom:3px;font-size:11px"><span style="color:#c0c0e0">${s.subj}</span><span style="color:#4fc3f7;font-weight:600">${Math.round(s.dur/6e4)}m</span></div>`).join('');const wc=document.getElementById('weekChart');wc.innerHTML='';const dn=['S','M','T','W','T','F','S'],n=new Date(),ws=new Date(n);ws.setDate(n.getDate()-n.getDay());let mx=1;const data=[];for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(ws.getDate()+i);const ds=d.toLocaleDateString(),hrs=S.sessions.filter(s=>s.date===ds).reduce((a,s)=>a+s.dur,0)/36e5;if(hrs>mx)mx=hrs;data.push({day:dn[i],hrs,isT:d.toDateString()===n.toDateString()});}data.forEach(d=>{const p=Math.max((d.hrs/mx)*100,3),col=d.isT?'#e94560':d.hrs>0?'#4fc3f7':'#1e1e3e';wc.innerHTML+=`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%"><span style="font-size:7px;color:${d.hrs>0?'#c0c0e0':'#2a2a4e'}">${d.hrs>0?d.hrs.toFixed(1)+'h':''}</span><div style="width:55%;background:${col};height:${p}%;border-radius:3px 3px 0 0;min-height:2px"></div><span style="font-size:7px;color:${d.isT?'#e94560':'#6060a0'}">${d.day}</span></div>`;});updateStudyHrs();}
+// TOAST
+let toastT;
+function toast(m, t = 'success') {
+  const e = document.getElementById('toast');
+  e.textContent = (t === 'success' ? '✅ ' : t === 'warning' ? '⚠️ ' : t === 'info' ? 'ℹ️ ' : '❌ ') + m;
+  e.className = 'toast ' + t;
+  if (toastT) clearTimeout(toastT);
+  e.classList.remove('show'); void e.offsetWidth; e.classList.add('show');
+  toastT = setTimeout(() => e.classList.remove('show'), 3000);
+}
 
-function renderTimetable(){const n=new Date(),ts=n.toISOString().split('T')[0];['phase1','phase2','phase3','neetPhase'].forEach(ph=>{const cid=ph==='neetPhase'?'neetPhaseWeeks':ph+'Weeks',ct=document.getElementById(cid);if(!ct)return;ct.innerHTML='';(TIMETABLE[ph]||[]).forEach(w=>{const ic=n>=new Date(w.start)&&n<=new Date(w.end+'T23:59:59'),ad=S.adaptations[w.week];let h=`<div class="week-card${ic?' current-week':''}"><div class="week-header" onclick="toggleWeek(this)"><div><span class="week-title">${w.title}</span><span class="week-dates">${w.start.slice(5)}–${w.end.slice(5)}</span>${ad?'<span class="adaptive-badge">🤖</span>':''}</div><span class="collapse-icon">▼</span></div><div class="week-content${!ic?' collapsed':''}"><p style="font-size:10px;color:#ce93d8;margin-bottom:7px">${w.focus}</p>`;if(ad)h+=`<div class="modified-indicator">🤖+${ad.subjects.join(',')}</div>`;if(w.days)w.days.forEach(d=>{h+=`<div class="day-row"><div class="day-label${d.d===ts?' today-marker':''}">${d.l}</div><div class="subject-pill">${d.s1}</div></div>`;});if(w.sat)h+=`<div class="special-day"><span class="sat-label">SAT—${w.sat}</span></div>`;if(w.sun)h+=`<div class="special-day"><span class="sun-label">SUN—${w.sun}</span></div>`;if(w.extra)w.extra.forEach(x=>{h+=`<div class="special-day"${x.exam?' style="background:linear-gradient(135deg,#0a2a0a,#1a3a1a);border-color:#66bb6a"':''}><span style="color:${x.exam?'#66bb6a':'#ce93d8'};font-size:11px;font-weight:700">${x.l}</span><p style="font-size:10px;color:#c0c0e0;margin-top:3px">${x.desc}</p></div>`;});h+='</div></div>';ct.innerHTML+=h;});});}
-function toggleWeek(h){const c=h.closest('.week-card').querySelector('.week-content'),i=h.querySelector('.collapse-icon');c.classList.toggle('collapsed');i.style.transform=c.classList.contains('collapsed')?'rotate(-90deg)':'';}
-function renderDailySchedules(){const hr=new Date().getHours()+new Date().getMinutes()/60,wd=document.getElementById('weekdaySchedule');wd.innerHTML='';DAILY.forEach(b=>{wd.innerHTML+=`<div class="time-block${hr>=b.start&&hr<b.end?' current-time-block':''}"><div class="time-tag">${b.time}</div><div class="time-content"><strong>${b.title}</strong>${b.desc}</div></div>`;});document.getElementById('satScheduleView').innerHTML=SAT_SCHED.map(b=>`<div class="time-block"><div class="time-tag">${b.time}</div><div class="time-content"><strong>${b.title}</strong>${b.desc}</div></div>`).join('');document.getElementById('sunScheduleView').innerHTML=SUN_SCHED.map(b=>`<div class="time-block"><div class="time-tag">${b.time}</div><div class="time-content"><strong>${b.title}</strong>${b.desc}</div></div>`).join('');}
+function newQuote() {
+  const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+  document.getElementById('quoteText').textContent = `"${q[0]}"`;
+  document.getElementById('quoteSource').textContent = q[1] ? `— ${q[1]}` : '';
+}
 
-function renderSubjects(){const g=document.getElementById('subjectGrid');g.innerHTML='';let c=[0,0,0,0];SUBJECTS.forEach((s,i)=>{const st=S.subjStatus[i]||0;c[st]++;const p=(st/3)*100,f=st>=3?'mastered':st>=2?'done':'';g.innerHTML+=`<div class="subject-card"><div class="subject-name">${s.e} ${s.n}${s.note?'<br><span style="font-size:8px;color:#ce93d8">'+s.note+'</span>':''}</div><div class="progress-bar"><div class="progress-fill ${f}" style="width:${p}%"></div></div><div class="subject-status">${STATUS_LABELS.map((l,si)=>`<button class="status-btn ${STATUS_CSS[si]}${st===si?' selected':''}" onclick="setSubjSt(${i},${si})">${l}</button>`).join('')}</div></div>`;});document.getElementById('cNot').textContent=c[0];document.getElementById('cLight').textContent=c[1];document.getElementById('cDone').textContent=c[2];document.getElementById('cMaster').textContent=c[3];document.getElementById('overallProg').style.width=Math.round(((c[2]*2+c[3]*3+c[1])/(SUBJECTS.length*3))*100)+'%';}
-function setSubjSt(i,st){S.subjStatus[i]=st;save('subjStatus');renderSubjects();toast(`${SUBJECTS[i].n}→${STATUS_LABELS[st]}`);}
+// CURRENT STUDY BLOCK
+function renderCurrentStudyBlock() {
+  const c = document.getElementById('currentStudyBlock'), n = new Date(), hr = n.getHours() + n.getMinutes() / 60, dow = n.getDay(), ts = n.toISOString().split('T')[0];
+  let sc, dt;
+  if (dow === 0) { sc = SUN_SCHED; dt = 'Sunday'; }
+  else if (dow === 6) { sc = SAT_SCHED; dt = 'Saturday'; }
+  else { sc = DAILY; dt = 'Weekday'; }
+  let cur = null, nxt = null;
+  for (let i = 0; i < sc.length; i++) { if (hr >= sc[i].start && hr < sc[i].end) { cur = sc[i]; nxt = sc[i + 1] || null; break; } }
+  let subj = null;
+  ['phase1', 'phase2', 'phase3', 'neetPhase'].forEach(p => { (TIMETABLE[p] || []).forEach(w => { (w.days || []).forEach(d => { if (d.d === ts) subj = d.s1; }); }); });
+  let sd = subj || 'Check timetable';
+  if (dow === 6 && S.satPlans.length > 0) { const l = S.satPlans[0]; sd = `🔴 ${l.w1}→${l.w2}→${l.w3}`; }
+  if (dow === 0) sd = '📝 Grand Test Day';
+  if (!cur && !subj) { c.innerHTML = ''; return; }
+  let pp = 0; if (cur) pp = Math.min(100, Math.max(0, ((hr - cur.start) / (cur.end - cur.start)) * 100));
+  c.innerHTML = `<div class="current-study-card"><div class="cs-header"><span class="cs-live">● LIVE</span><span class="cs-title">${dt}</span></div><div class="cs-subject">${sd}</div>${cur ? `<div style="font-size:12px;color:#4fc3f7;font-weight:600">${cur.title}</div>${cur.desc ? `<div class="cs-desc">${cur.desc}</div>` : ''}<div class="cs-time">🕐 ${cur.time}</div><div class="cs-progress"><div class="cs-progress-fill" style="width:${pp}%"></div></div><div style="font-size:8px;color:#6060a0;text-align:right;margin-top:2px">${Math.round(pp)}%</div>` : ''}${nxt ? `<div class="cs-next">⏭ ${nxt.title} (${nxt.time})</div>` : ''}</div>`;
+}
 
-function renderGTGrid(){const g=document.getElementById('gtGrid');g.innerHTML='';const n=S.activeExam==='neet'?20:12;for(let i=1;i<=n;i++){const sc=S.gtScores[i]||'',p=sc?Math.round((parseInt(sc)/800)*100):null;let sh='';if(p!==null){const col=p>=75?'#66bb6a':p>=60?'#ffcc02':p>=50?'#ff9800':'#ef5350',bg=p>=75?'#0a2a0a':p>=60?'#2a2a0a':p>=50?'#2a1a0a':'#2a0a0a';sh=`<div style="background:${bg};color:${col};border-radius:7px;padding:5px 9px;font-size:11px;font-weight:600;margin-bottom:5px">${sc}/800=${p}%</div><div class="score-bar"><div class="score-bar-fill" style="width:${p}%;background:${col}"></div></div>`;}g.innerHTML+=`<div class="gt-card${sc?' has-score':''}"><h4>📝 GT#${i} <span style="font-size:9px;color:#6060a0">${GT_DATES[i-1]||''}</span></h4><input type="number" class="score-input" placeholder="/800" value="${sc}" onchange="saveGT(${i},this.value)" min="0" max="800">${sh}</div>`;}updateStats();renderScoreTrend();generateSmartSuggestions();}
-function saveGT(n,v){v=parseInt(v);if(v>=0&&v<=800){S.gtScores[n]=v;save('gtScores');renderGTGrid();toast(`GT#${n}:${v}`);playClick('done');}else toast('0-800','warning');}
-function updateStats(){const sc=Object.values(S.gtScores).filter(s=>s!==undefined&&s!=='');document.getElementById('gtsDone').textContent=sc.length;if(sc.length)document.getElementById('avgScore').textContent=Math.round(sc.reduce((a,b)=>a+parseInt(b),0)/sc.length);}
-function renderScoreTrend(){const c=document.getElementById('scoreTrend');c.innerHTML='';const n=S.activeExam==='neet'?20:12;let has=false;for(let i=1;i<=n;i++){const sc=S.gtScores[i],p=sc?Math.round((parseInt(sc)/800)*100):0;if(sc)has=true;const col=p>=75?'#66bb6a':p>=60?'#ffcc02':p>=50?'#ff9800':p>0?'#ef5350':'#1e1e3e';c.innerHTML+=`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:7px;color:${sc?col:'#2a2a4e'}">${sc?p+'%':'--'}</span><div style="width:75%;background:${col};height:${sc?Math.max(p,5):5}%;border-radius:3px 3px 0 0;min-height:2px"></div><span style="font-size:7px;color:#6060a0">${i}</span></div>`;}if(!has)c.innerHTML='<div style="width:100%;text-align:center;color:#6060a0;font-size:11px;padding:35px 0">Enter GT scores</div>';}
-function generateSmartSuggestions(){const box=document.getElementById('smartSuggestion'),ct=document.getElementById('suggestionContent');let lt=0;for(let i=20;i>=1;i--){if(S.gtScores[i]){lt=i;break;}}if(!lt){box.style.display='none';return;}box.style.display='block';const sc=parseInt(S.gtScores[lt]),p=Math.round((sc/800)*100),wk=[];SUBJECTS.forEach((s,i)=>{if((S.subjStatus[i]||0)<2)wk.push(s);});let sg=[];if(p<50)sg.push({p:'critical',t:'Focus Med+Surg+Path. 100+ MCQs.'});else if(p<65)sg.push({p:'high',t:'More revision. Pharma daily.'});else sg.push({p:'medium',t:'Strong! Cut silly mistakes.'});wk.slice(0,3).forEach(w=>{sg.push({p:w.c==='critical'?'critical':'high',t:`${w.e} ${w.n}: ${w.topics.split(', ').slice(0,3).join(', ')}...`});});ct.innerHTML=`<div style="font-size:10px;color:#66bb6a;margin-bottom:7px">GT#${lt}:${sc}/800(${p}%)</div>`+sg.map(s=>`<div class="suggestion-item"><span class="suggestion-priority priority-${s.p}">${s.p.toUpperCase()}</span>${s.t}</div>`).join('');}
+// STREAK
+function renderStreak() {
+  document.getElementById('streakNumber').textContent = S.streak.count;
+  document.getElementById('streakBest').textContent = `Best: ${S.streak.best}`;
+  const w = document.getElementById('streakWeek'); w.innerHTML = '';
+  const dn = ['S', 'M', 'T', 'W', 'T', 'F', 'S'], n = new Date(), ws = new Date(n);
+  ws.setDate(n.getDate() - n.getDay());
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(ws); d.setDate(ws.getDate() + i);
+    const ds = d.toDateString(), it = ds === n.toDateString(), dn2 = S.streak.weekDays && S.streak.weekDays[ds], ft = d > n && !it;
+    const el = document.createElement('div');
+    el.className = 'streak-day ' + (dn2 ? 'done' : it ? 'today' : ft ? 'future' : 'missed');
+    el.textContent = dn2 ? '✓' : dn[i]; w.appendChild(el);
+  }
+}
 
-function populateSelects(){const ts=document.getElementById('timerSubject');ts.innerHTML='<option>General</option>'+SNAMES.map(s=>`<option>${s}</option>`).join('')+'<option>MCQs</option>';['weak1','weak2','weak3'].forEach(id=>{const s=document.getElementById(id),l=s.options[0].text;s.innerHTML=`<option value="">${l}</option>`+SNAMES.map(n=>`<option>${n}</option>`).join('');});const gn=document.getElementById('gtNumber');gn.innerHTML='<option value="">Select GT</option>';for(let i=1;i<=20;i++)gn.innerHTML+=`<option value="${i}">GT#${i}</option>`;const eg=document.getElementById('errorGT');eg.innerHTML='<option value="">GT#</option>';for(let i=1;i<=20;i++)eg.innerHTML+=`<option>GT#${i}</option>`;document.getElementById('errorSubject').innerHTML='<option value="">Subject</option>'+SNAMES.map(s=>`<option>${s}</option>`).join('');}
+function markStreak() {
+  const t = new Date().toDateString();
+  if (S.streak.weekDays && S.streak.weekDays[t]) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  if (S.streak.last === y.toDateString()) S.streak.count++;
+  else if (S.streak.last !== t) S.streak.count = 1;
+  S.streak.last = t;
+  if (S.streak.count > S.streak.best) S.streak.best = S.streak.count;
+  if (!S.streak.weekDays) S.streak.weekDays = {};
+  S.streak.weekDays[t] = true;
+  save('streak'); renderStreak();
+}
 
-function generateSaturdayPlan(){const gn=document.getElementById('gtNumber').value,w1=document.getElementById('weak1').value,w2=document.getElementById('weak2').value,w3=document.getElementById('weak3').value;if(!w1||!w2||!w3){toast('Select all 3!','warning');return;}if(w1===w2||w2===w3||w1===w3){toast('3 different!','warning');return;}const tips=[w1,w2,w3].map(s=>{const sj=SUBJECTS.find(x=>x.n===s);return sj?sj.topics.split(', ').slice(0,4).join(', '):'High-yield';});document.getElementById('modPlanContent').innerHTML=`<div style="background:#0a1a0a;border-radius:7px;padding:7px;margin-bottom:8px;font-size:11px;color:#66bb6a">📌 GT#${gn||'?'} ${new Date().toLocaleDateString()}</div><div class="mod-block"><div class="mod-time">8:30-11:30</div><div class="mod-subject"><strong>🔴 ${w1}</strong>${tips[0]}</div></div><div class="mod-block"><div class="mod-time">12:00-2:00</div><div class="mod-subject"><strong>🔴 ${w2}</strong>${tips[1]}</div></div><div class="mod-block"><div class="mod-time">3:00-5:30</div><div class="mod-subject"><strong>🔴 ${w3}</strong>${tips[2]}</div></div><div class="mod-block"><div class="mod-time">6:00-8:30</div><div class="mod-subject"><strong>🔁 Spaced</strong>Pharma+Path+Med</div></div><div class="mod-block"><div class="mod-time">9:00-11:30</div><div class="mod-subject"><strong>🔁 MCQs</strong>100 mixed</div></div>`;document.getElementById('modifiedPlan').style.display='block';S.satPlans.unshift({gt:gn,w1,w2,w3,date:new Date().toLocaleDateString()});if(S.satPlans.length>20)S.satPlans=S.satPlans.slice(0,20);save('satPlans');renderSatHistory();if(gn){S.adaptations[parseInt(gn)+1]={subjects:[w1,w2,w3],gt:parseInt(gn),date:new Date().toLocaleDateString()};save('adaptations');renderTimetable();}toast('Generated!');playClick('done');}
-function renderSatHistory(){const c=document.getElementById('satHistory');if(!S.satPlans.length){c.innerHTML='None';return;}c.innerHTML=S.satPlans.map(p=>`<div style="background:#0e0e25;border-radius:7px;padding:5px;margin-bottom:3px;font-size:10px"><span style="color:#ffcc02">GT#${p.gt||'?'}</span>(${p.date})→<span style="color:#ef5350">${p.w1},${p.w2},${p.w3}</span></div>`).join('');const l=S.satPlans[0];if(l){if(l.gt)document.getElementById('gtNumber').value=l.gt;if(l.w1)document.getElementById('weak1').value=l.w1;if(l.w2)document.getElementById('weak2').value=l.w2;if(l.w3)document.getElementById('weak3').value=l.w3;}}
+// CHECKLIST
+function renderChecklist() {
+  const c = document.getElementById('todayChecklist'); c.innerHTML = ''; let done = 0;
+  CHECKLIST.forEach((item, i) => {
+    const d = S.todayChecks[i]; if (d) done++;
+    const el = document.createElement('div');
+    el.className = 'checklist-item' + (d ? ' done' : '');
+    el.onclick = () => { S.todayChecks[i] = !S.todayChecks[i]; save('todayChecks'); renderChecklist(); if (Object.values(S.todayChecks).filter(Boolean).length === CHECKLIST.length) { markStreak(); toast('🎉 Perfect Day!'); playClick('done'); } };
+    el.innerHTML = `<div class="check-box">${d ? '✓' : ''}</div><span class="check-text">${item}</span>`;
+    c.appendChild(el);
+  });
+  document.getElementById('checkFill').style.width = Math.round((done / CHECKLIST.length) * 100) + '%';
+  document.getElementById('checkCount').textContent = `${done}/${CHECKLIST.length}`;
+}
 
-function renderPerfTable(){const tb=document.getElementById('perfBody');tb.innerHTML='';SUBJECTS.forEach((s,si)=>{let c=`<td style="color:#c0c0e0;font-size:9px;white-space:nowrap;text-align:left;padding-left:3px">${s.e}${s.n}</td>`;for(let g=1;g<=12;g++){const v=S.perfScores[`${si}_${g}`]||'';c+=`<td><input type="text" class="perf-input" placeholder="--" value="${v}" onchange="savePerfSc(${si},${g},this.value)"></td>`;}tb.innerHTML+=`<tr>${c}</tr>`;});}
-function savePerfSc(si,g,v){S.perfScores[`${si}_${g}`]=v;save('perfScores');}
+function resetChecklist() { S.todayChecks = {}; save('todayChecks'); renderChecklist(); toast('Reset!'); }
 
-let errFilter='all';
-function addError(){const gt=document.getElementById('errorGT').value,sj=document.getElementById('errorSubject').value,tp=document.getElementById('errorType').value,tc=document.getElementById('errorTopic').value.trim(),nt=document.getElementById('errorNote').value.trim();if(!gt||!sj||!tc){toast('Fill GT+Subject+Topic','warning');return;}S.errors.unshift({gt,subj:sj,type:tp,topic:tc,note:nt,date:new Date().toLocaleDateString()});save('errors');document.getElementById('errorTopic').value='';document.getElementById('errorNote').value='';renderErrors();toast('Logged!');playClick('done');}
-function renderErrors(){const list=document.getElementById('errorList');if(!S.errors.length){list.innerHTML='<div class="card" style="text-align:center;color:#6060a0">No errors</div>';renderErrFilters();return;}const f=errFilter==='all'?S.errors:S.errors.filter(e=>e.subj===errFilter);list.innerHTML=f.map((e,i)=>{const oi=S.errors.indexOf(e);return`<div class="error-entry"><div class="error-header"><span class="error-subject">${e.subj}</span><span style="display:flex;gap:5px;align-items:center"><span class="error-type">${e.type||''}</span><button onclick="delError(${oi})" style="background:#3a0a0a;border:none;color:#ef5350;padding:2px 5px;border-radius:3px;cursor:pointer;font-size:8px">✕</button></span></div><div style="font-size:9px;color:#6060a0">${e.gt}·${e.date}</div><div style="font-size:11px;color:#c0c0e0;margin-top:3px"><b>Topic:</b> ${e.topic}</div>${e.note?`<div style="font-size:10px;color:#4fc3f7;margin-top:3px">💡 ${e.note}</div>`:''}</div>`;}).join('');renderErrFilters();}
-function renderErrFilters(){const c=document.getElementById('errorFilters'),subs=[...new Set(S.errors.map(e=>e.subj))];c.innerHTML=`<button class="filter-btn ${errFilter==='all'?'active':''}" onclick="filterErrors('all')">All(${S.errors.length})</button>`+subs.map(s=>`<button class="filter-btn ${errFilter===s?'active':''}" onclick="filterErrors('${s}')">${s}(${S.errors.filter(e=>e.subj===s).length})</button>`).join('');}
-function filterErrors(f){errFilter=f;renderErrors();}
-function delError(i){S.errors.splice(i,1);save('errors');renderErrors();toast('Deleted');}
+// TIMER
+let timerInt;
+function toggleTimer() { S.timer.running ? pauseTimer() : startTimer(); }
 
-function exportData(){const d={v:6,date:new Date().toISOString(),...S};const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`neetpg-${new Date().toISOString().split('T')[0]}.json`;a.click();toast('Exported!');}
-function importData(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=function(e){try{const d=JSON.parse(e.target.result);Object.keys(S).forEach(k=>{if(d[k]!==undefined){S[k]=d[k];save(k);}});renderAll();toast('Restored!');playClick('done');}catch(err){toast('Invalid!','error');}};r.readAsText(f);ev.target.value='';}
+function startTimer() {
+  S.timer.running = true; S.timer.start = Date.now() - (S.timer.elapsed || 0);
+  S.timer.subj = document.getElementById('timerSubject').value; save('timer');
+  document.getElementById('timerStartBtn').textContent = '⏸ Pause';
+  document.getElementById('timerStartBtn').className = 'timer-btn pause';
+  document.getElementById('timerDisplay').className = 'timer-display-large running';
+  document.getElementById('timerSubjectTag').textContent = '📖 ' + S.timer.subj;
+  timerInt = setInterval(updateTimerDisp, 1000);
+}
 
-window.addEventListener('scroll',()=>{document.getElementById('backToTop').style.display=window.scrollY>300?'block':'none';});
-function restoreTimer(){if(S.timer.running&&S.timer.start){document.getElementById('timerSubject').value=S.timer.subj||'General';document.getElementById('timerStartBtn').textContent='⏸ Pause';document.getElementById('timerStartBtn').className='timer-btn pause';document.getElementById('timerDisplay').className='timer-display-large running';document.getElementById('timerSubjectTag').textContent='📖 '+S.timer.subj;timerInt=setInterval(updateTimerDisp,1000);updateTimerDisp();}}
+function pauseTimer() {
+  S.timer.running = false; S.timer.elapsed = Date.now() - S.timer.start; save('timer');
+  clearInterval(timerInt);
+  document.getElementById('timerStartBtn').textContent = '▶ Resume';
+  document.getElementById('timerStartBtn').className = 'timer-btn start';
+  document.getElementById('timerDisplay').className = 'timer-display-large paused';
+}
 
-function renderAll(){renderCurrentStudyBlock();renderStreak();renderChecklist();renderSubjects();renderGTGrid();renderPerfTable();renderErrors();renderTimetable();renderDailySchedules();renderSatHistory();renderSessions();updateStudyHrs();}
+function saveAndResetTimer() {
+  const el = S.timer.running ? Date.now() - S.timer.start : (S.timer.elapsed || 0);
+  if (el > 60000) { S.sessions.push({ subj: S.timer.subj || 'General', dur: el, date: new Date().toLocaleDateString(), ts: Date.now() }); save('sessions'); toast(`Saved ${Math.round(el / 6e4)}m`); playClick('done'); }
+  S.timer = { running: false, start: null, elapsed: 0, subj: 'General' }; save('timer'); clearInterval(timerInt);
+  document.getElementById('timerDisplay').textContent = '00:00:00';
+  document.getElementById('timerDisplay').className = 'timer-display-large';
+  document.getElementById('timerStartBtn').textContent = '▶ Start';
+  document.getElementById('timerStartBtn').className = 'timer-btn start';
+  renderSessions(); updateStudyHrs();
+}
 
-function initApp(){loadLocal();autoDetectExam();updateCountdown();setInterval(updateCountdown,1000);setInterval(updateStudyHrs,30000);setInterval(()=>{renderDailySchedules();renderCurrentStudyBlock();},60000);populateSelects();newQuote();renderAll();restoreTimer();}
+function updateTimerDisp() {
+  const el = Date.now() - S.timer.start;
+  const h = Math.floor(el / 36e5), m = Math.floor((el % 36e5) / 6e4), s = Math.floor((el % 6e4) / 1e3);
+  document.getElementById('timerDisplay').textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function updateStudyHrs() {
+  const td = new Date().toLocaleDateString();
+  let ms = S.sessions.filter(s => s.date === td).reduce((a, s) => a + s.dur, 0);
+  if (S.timer.running && S.timer.start) ms += Date.now() - S.timer.start;
+  const hrs = ms / 36e5;
+  document.getElementById('studyHrsStat').textContent = hrs.toFixed(1) + 'h';
+  document.getElementById('ringHours').textContent = hrs.toFixed(1) + 'h';
+  document.getElementById('ringFill').style.strokeDashoffset = 263.9 * (1 - Math.min(1, hrs / 12));
+}
+
+function renderSessions() {
+  const td = new Date().toLocaleDateString(), ts = S.sessions.filter(s => s.date === td);
+  const c = document.getElementById('todaySessions');
+  if (!ts.length) c.innerHTML = '<div style="color:#6060a0;text-align:center;padding:8px">No sessions yet. Start the timer!</div>';
+  else c.innerHTML = ts.map(s => `<div style="display:flex;justify-content:space-between;padding:5px;background:#0e0e25;border-radius:7px;margin-bottom:3px;font-size:11px"><span style="color:#c0c0e0">${s.subj}</span><span style="color:#4fc3f7;font-weight:600">${Math.round(s.dur / 6e4)}m</span></div>`).join('');
+  const wc = document.getElementById('weekChart'); wc.innerHTML = '';
+  const dn = ['S', 'M', 'T', 'W', 'T', 'F', 'S'], n = new Date(), ws = new Date(n);
+  ws.setDate(n.getDate() - n.getDay());
+  let mx = 1; const data = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(ws); d.setDate(ws.getDate() + i);
+    const ds = d.toLocaleDateString(), hrs = S.sessions.filter(s => s.date === ds).reduce((a, s) => a + s.dur, 0) / 36e5;
+    if (hrs > mx) mx = hrs;
+    data.push({ day: dn[i], hrs, isT: d.toDateString() === n.toDateString() });
+  }
+  data.forEach(d => {
+    const p = Math.max((d.hrs / mx) * 100, 3), col = d.isT ? '#e94560' : d.hrs > 0 ? '#4fc3f7' : '#1e1e3e';
+    wc.innerHTML += `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%"><span style="font-size:7px;color:${d.hrs > 0 ? '#c0c0e0' : '#2a2a4e'}">${d.hrs > 0 ? d.hrs.toFixed(1) + 'h' : ''}</span><div style="width:55%;background:${col};height:${p}%;border-radius:3px 3px 0 0;min-height:2px"></div><span style="font-size:7px;color:${d.isT ? '#e94560' : '#6060a0'}">${d.day}</span></div>`;
+  });
+  updateStudyHrs();
+}
+
+// TIMETABLE
+function renderTimetable() {
+  const n = new Date(), ts = n.toISOString().split('T')[0];
+  ['phase1', 'phase2', 'phase3', 'neetPhase'].forEach(ph => {
+    const cid = ph === 'neetPhase' ? 'neetPhaseWeeks' : ph + 'Weeks';
+    const ct = document.getElementById(cid); if (!ct) return; ct.innerHTML = '';
+    (TIMETABLE[ph] || []).forEach(w => {
+      const ic = n >= new Date(w.start) && n <= new Date(w.end + 'T23:59:59');
+      const ad = S.adaptations[w.week];
+      let h = `<div class="week-card${ic ? ' current-week' : ''}"><div class="week-header" onclick="toggleWeek(this)"><div><span class="week-title">${w.title}</span><span class="week-dates"> ${w.start.slice(5)}–${w.end.slice(5)}</span>${ad ? '<span class="adaptive-badge">🤖</span>' : ''}</div><span class="collapse-icon">▼</span></div><div class="week-content${!ic ? ' collapsed' : ''}"><p style="font-size:10px;color:#ce93d8;margin-bottom:7px">${w.focus}</p>`;
+      if (ad) h += `<div class="modified-indicator">🤖+${ad.subjects.join(',')}</div>`;
+      if (w.days) w.days.forEach(d => { h += `<div class="day-row"><div class="day-label${d.d === ts ? ' today-marker' : ''}">${d.l}</div><div class="subject-pill">${d.s1}</div></div>`; });
+      if (w.sat) h += `<div class="special-day"><span class="sat-label">SAT—${w.sat}</span></div>`;
+      if (w.sun) h += `<div class="special-day"><span class="sun-label">SUN—${w.sun}</span></div>`;
+      if (w.extra) w.extra.forEach(x => { h += `<div class="special-day"${x.exam ? ' style="background:linear-gradient(135deg,#0a2a0a,#1a3a1a);border-color:#66bb6a"' : ''}><span style="color:${x.exam ? '#66bb6a' : '#ce93d8'};font-size:11px;font-weight:700">${x.l}</span><p style="font-size:10px;color:#c0c0e0;margin-top:3px">${x.desc}</p></div>`; });
+      h += '</div></div>'; ct.innerHTML += h;
+    });
+  });
+}
+
+function toggleWeek(h) {
+  const c = h.closest('.week-card').querySelector('.week-content'), i = h.querySelector('.collapse-icon');
+  c.classList.toggle('collapsed');
+  i.style.transform = c.classList.contains('collapsed') ? 'rotate(-90deg)' : '';
+}
+
+function renderDailySchedules() {
+  const hr = new Date().getHours() + new Date().getMinutes() / 60;
+  const wd = document.getElementById('weekdaySchedule'); wd.innerHTML = '';
+  DAILY.forEach(b => { wd.innerHTML += `<div class="time-block${hr >= b.start && hr < b.end ? ' current-time-block' : ''}"><div class="time-tag">${b.time}</div><div class="time-content"><strong>${b.title}</strong>${b.desc}</div></div>`; });
+  document.getElementById('satScheduleView').innerHTML = SAT_SCHED.map(b => `<div class="time-block"><div class="time-tag">${b.time}</div><div class="time-content"><strong>${b.title}</strong>${b.desc}</div></div>`).join('');
+  document.getElementById('sunScheduleView').innerHTML = SUN_SCHED.map(b => `<div class="time-block"><div class="time-tag">${b.time}</div><div class="time-content"><strong>${b.title}</strong>${b.desc}</div></div>`).join('');
+}
+
+// SUBJECTS
+function renderSubjects() {
+  const g = document.getElementById('subjectGrid'); g.innerHTML = '';
+  let c = [0, 0, 0, 0];
+  SUBJECTS.forEach((s, i) => {
+    const st = S.subjStatus[i] || 0; c[st]++;
+    const p = (st / 3) * 100, f = st >= 3 ? 'mastered' : st >= 2 ? 'done' : '';
+    g.innerHTML += `<div class="subject-card"><div class="subject-name">${s.e} ${s.n}${s.note ? '<br><span style="font-size:8px;color:#ce93d8">' + s.note + '</span>' : ''}</div><div class="progress-bar"><div class="progress-fill ${f}" style="width:${p}%"></div></div><div class="subject-status">${STATUS_LABELS.map((l, si) => `<button class="status-btn ${STATUS_CSS[si]}${st === si ? ' selected' : ''}" onclick="setSubjSt(${i},${si})">${l}</button>`).join('')}</div></div>`;
+  });
+  document.getElementById('cNot').textContent = c[0]; document.getElementById('cLight').textContent = c[1];
+  document.getElementById('cDone').textContent = c[2]; document.getElementById('cMaster').textContent = c[3];
+  document.getElementById('overallProg').style.width = Math.round(((c[2] * 2 + c[3] * 3 + c[1]) / (SUBJECTS.length * 3)) * 100) + '%';
+}
+
+function setSubjSt(i, st) { S.subjStatus[i] = st; save('subjStatus'); renderSubjects(); toast(`${SUBJECTS[i].n} → ${STATUS_LABELS[st]}`); }
+
+// GT TRACKER
+function renderGTGrid() {
+  const g = document.getElementById('gtGrid'); g.innerHTML = '';
+  const n = S.activeExam === 'neet' ? 20 : 12;
+  for (let i = 1; i <= n; i++) {
+    const sc = S.gtScores[i] || '', p = sc ? Math.round((parseInt(sc) / 800) * 100) : null;
+    let sh = '';
+    if (p !== null) {
+      const col = p >= 75 ? '#66bb6a' : p >= 60 ? '#ffcc02' : p >= 50 ? '#ff9800' : '#ef5350';
+      const bg = p >= 75 ? '#0a2a0a' : p >= 60 ? '#2a2a0a' : p >= 50 ? '#2a1a0a' : '#2a0a0a';
+      sh = `<div style="background:${bg};color:${col};border-radius:7px;padding:5px 9px;font-size:11px;font-weight:600;margin-bottom:5px">${sc}/800 = ${p}%</div><div class="score-bar"><div class="score-bar-fill" style="width:${p}%;background:${col}"></div></div>`;
+    }
+    g.innerHTML += `<div class="gt-card${sc ? ' has-score' : ''}"><h4>📝 GT#${i} <span style="font-size:9px;color:#6060a0">${GT_DATES[i - 1] || ''}</span></h4><input type="number" class="score-input" placeholder="/800" value="${sc}" onchange="saveGT(${i},this.value)" min="0" max="800">${sh}</div>`;
+  }
+  updateStats(); renderScoreTrend(); generateSmartSuggestions();
+}
+
+function saveGT(n, v) {
+  v = parseInt(v);
+  if (v >= 0 && v <= 800) { S.gtScores[n] = v; save('gtScores'); renderGTGrid(); toast(`GT#${n}: ${v}/800`); playClick('done'); }
+  else toast('Enter 0-800', 'warning');
+}
+
+function updateStats() {
+  const sc = Object.values(S.gtScores).filter(s => s !== undefined && s !== '');
+  document.getElementById('gtsDone').textContent = sc.length;
+  if (sc.length) document.getElementById('avgScore').textContent = Math.round(sc.reduce((a, b) => a + parseInt(b), 0) / sc.length);
+}
+
+function renderScoreTrend() {
+  const c = document.getElementById('scoreTrend'); c.innerHTML = '';
+  const n = S.activeExam === 'neet' ? 20 : 12; let has = false;
+  for (let i = 1; i <= n; i++) {
+    const sc = S.gtScores[i], p = sc ? Math.round((parseInt(sc) / 800) * 100) : 0;
+    if (sc) has = true;
+    const col = p >= 75 ? '#66bb6a' : p >= 60 ? '#ffcc02' : p >= 50 ? '#ff9800' : p > 0 ? '#ef5350' : '#1e1e3e';
+    c.innerHTML += `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:7px;color:${sc ? col : '#2a2a4e'}">${sc ? p + '%' : '--'}</span><div style="width:75%;background:${col};height:${sc ? Math.max(p, 5) : 5}%;border-radius:3px 3px 0 0;min-height:2px"></div><span style="font-size:7px;color:#6060a0">${i}</span></div>`;
+  }
+  if (!has) c.innerHTML = '<div style="width:100%;text-align:center;color:#6060a0;font-size:11px;padding:35px 0">Enter GT scores to see trend</div>';
+}
+
+function generateSmartSuggestions() {
+  const box = document.getElementById('smartSuggestion'), ct = document.getElementById('suggestionContent');
+  let lt = 0;
+  for (let i = 20; i >= 1; i--) { if (S.gtScores[i]) { lt = i; break; } }
+  if (!lt) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  const sc = parseInt(S.gtScores[lt]), p = Math.round((sc / 800) * 100);
+  const wk = []; SUBJECTS.forEach((s, i) => { if ((S.subjStatus[i] || 0) < 2) wk.push(s); });
+  let sg = [];
+  if (p < 50) sg.push({ p: 'critical', t: 'Focus on Med+Surg+Path. Do 100+ MCQs daily.' });
+  else if (p < 65) sg.push({ p: 'high', t: 'More revision needed. Keep Pharma daily.' });
+  else sg.push({ p: 'medium', t: 'Strong base! Focus on cutting silly mistakes.' });
+  wk.slice(0, 3).forEach(w => { sg.push({ p: w.c === 'critical' ? 'critical' : 'high', t: `${w.e} ${w.n}: ${w.topics.split(', ').slice(0, 3).join(', ')}...` }); });
+  ct.innerHTML = `<div style="font-size:10px;color:#66bb6a;margin-bottom:7px">Based on GT#${lt}: ${sc}/800 (${p}%)</div>` + sg.map(s => `<div class="suggestion-item"><span class="suggestion-priority priority-${s.p}">${s.p.toUpperCase()}</span>${s.t}</div>`).join('');
+}
+
+// SELECTS
+function populateSelects() {
+  const ts = document.getElementById('timerSubject');
+  ts.innerHTML = '<option>General</option>' + SNAMES.map(s => `<option>${s}</option>`).join('') + '<option>MCQs</option>';
+  ['weak1', 'weak2', 'weak3'].forEach(id => {
+    const s = document.getElementById(id), l = s.options[0].text;
+    s.innerHTML = `<option value="">${l}</option>` + SNAMES.map(n => `<option>${n}</option>`).join('');
+  });
+  const gn = document.getElementById('gtNumber');
+  gn.innerHTML = '<option value="">Select GT</option>';
+  for (let i = 1; i <= 20; i++) gn.innerHTML += `<option value="${i}">GT#${i}</option>`;
+  const eg = document.getElementById('errorGT');
+  eg.innerHTML = '<option value="">GT#</option>';
+  for (let i = 1; i <= 20; i++) eg.innerHTML += `<option>GT#${i}</option>`;
+  document.getElementById('errorSubject').innerHTML = '<option value="">Subject</option>' + SNAMES.map(s => `<option>${s}</option>`).join('');
+}
+
+// SATURDAY PLAN
+function generateSaturdayPlan() {
+  const gn = document.getElementById('gtNumber').value, w1 = document.getElementById('weak1').value, w2 = document.getElementById('weak2').value, w3 = document.getElementById('weak3').value;
+  if (!w1 || !w2 || !w3) { toast('Select all 3 weak subjects!', 'warning'); return; }
+  if (w1 === w2 || w2 === w3 || w1 === w3) { toast('Select 3 different subjects!', 'warning'); return; }
+  const tips = [w1, w2, w3].map(s => { const sj = SUBJECTS.find(x => x.n === s); return sj ? sj.topics.split(', ').slice(0, 4).join(', ') : 'High-yield topics'; });
+  document.getElementById('modPlanContent').innerHTML = `<div style="background:#0a1a0a;border-radius:7px;padding:7px;margin-bottom:8px;font-size:11px;color:#66bb6a">📌 GT#${gn || '?'} — ${new Date().toLocaleDateString()}</div><div class="mod-block"><div class="mod-time">8:30-11:30</div><div class="mod-subject"><strong>🔴 ${w1}</strong>${tips[0]}</div></div><div class="mod-block"><div class="mod-time">12:00-2:00</div><div class="mod-subject"><strong>🔴 ${w2}</strong>${tips[1]}</div></div><div class="mod-block"><div class="mod-time">3:00-5:30</div><div class="mod-subject"><strong>🔴 ${w3}</strong>${tips[2]}</div></div><div class="mod-block"><div class="mod-time">6:00-8:30</div><div class="mod-subject"><strong>🔁 Spaced</strong>Pharma+Path+Med</div></div><div class="mod-block"><div class="mod-time">9:00-11:30</div><div class="mod-subject"><strong>🔁 MCQs</strong>100 mixed</div></div>`;
+  document.getElementById('modifiedPlan').style.display = 'block';
+  S.satPlans.unshift({ gt: gn, w1, w2, w3, date: new Date().toLocaleDateString() });
+  if (S.satPlans.length > 20) S.satPlans = S.satPlans.slice(0, 20);
+  save('satPlans'); renderSatHistory();
+  if (gn) { S.adaptations[parseInt(gn) + 1] = { subjects: [w1, w2, w3], gt: parseInt(gn), date: new Date().toLocaleDateString() }; save('adaptations'); renderTimetable(); }
+  toast('Saturday plan generated!'); playClick('done');
+}
+
+function renderSatHistory() {
+  const c = document.getElementById('satHistory');
+  if (!S.satPlans.length) { c.innerHTML = 'No history yet'; return; }
+  c.innerHTML = S.satPlans.map(p => `<div style="background:#0e0e25;border-radius:7px;padding:5px;margin-bottom:3px;font-size:10px"><span style="color:#ffcc02">GT#${p.gt || '?'}</span> (${p.date}) → <span style="color:#ef5350">${p.w1}, ${p.w2}, ${p.w3}</span></div>`).join('');
+  const l = S.satPlans[0];
+  if (l) {
+    if (l.gt) document.getElementById('gtNumber').value = l.gt;
+    if (l.w1) document.getElementById('weak1').value = l.w1;
+    if (l.w2) document.getElementById('weak2').value = l.w2;
+    if (l.w3) document.getElementById('weak3').value = l.w3;
+  }
+}
+
+// PERFORMANCE TABLE
+function renderPerfTable() {
+  const tb = document.getElementById('perfBody'); tb.innerHTML = '';
+  SUBJECTS.forEach((s, si) => {
+    let c = `<td style="color:#c0c0e0;font-size:9px;white-space:nowrap;text-align:left;padding-left:3px">${s.e}${s.n}</td>`;
+    for (let g = 1; g <= 12; g++) {
+      const v = S.perfScores[`${si}_${g}`] || '';
+      c += `<td><input type="text" class="perf-input" placeholder="--" value="${v}" onchange="savePerfSc(${si},${g},this.value)"></td>`;
+    }
+    tb.innerHTML += `<tr>${c}</tr>`;
+  });
+}
+
+function savePerfSc(si, g, v) { S.perfScores[`${si}_${g}`] = v; save('perfScores'); }
+
+// ERROR LOG
+let errFilter = 'all';
+function addError() {
+  const gt = document.getElementById('errorGT').value, sj = document.getElementById('errorSubject').value;
+  const tp = document.getElementById('errorType').value, tc = document.getElementById('errorTopic').value.trim();
+  const nt = document.getElementById('errorNote').value.trim();
+  if (!gt || !sj || !tc) { toast('Fill GT + Subject + Topic', 'warning'); return; }
+  S.errors.unshift({ gt, subj: sj, type: tp, topic: tc, note: nt, date: new Date().toLocaleDateString() });
+  save('errors');
+  document.getElementById('errorTopic').value = ''; document.getElementById('errorNote').value = '';
+  renderErrors(); toast('Error logged!'); playClick('done');
+}
+
+function renderErrors() {
+  const list = document.getElementById('errorList');
+  if (!S.errors.length) { list.innerHTML = '<div class="card" style="text-align:center;color:#6060a0">No errors logged yet</div>'; renderErrFilters(); return; }
+  const f = errFilter === 'all' ? S.errors : S.errors.filter(e => e.subj === errFilter);
+  list.innerHTML = f.map((e, i) => {
+    const oi = S.errors.indexOf(e);
+    return `<div class="error-entry"><div class="error-header"><span class="error-subject">${e.subj}</span><span style="display:flex;gap:5px;align-items:center"><span class="error-type">${e.type || ''}</span><button onclick="delError(${oi})" style="background:#3a0a0a;border:none;color:#ef5350;padding:2px 5px;border-radius:3px;cursor:pointer;font-size:8px">✕</button></span></div><div style="font-size:9px;color:#6060a0">${e.gt} · ${e.date}</div><div style="font-size:11px;color:#c0c0e0;margin-top:3px"><b>Topic:</b> ${e.topic}</div>${e.note ? `<div style="font-size:10px;color:#4fc3f7;margin-top:3px">💡 ${e.note}</div>` : ''}</div>`;
+  }).join('');
+  renderErrFilters();
+}
+
+function renderErrFilters() {
+  const c = document.getElementById('errorFilters'), subs = [...new Set(S.errors.map(e => e.subj))];
+  c.innerHTML = `<button class="filter-btn ${errFilter === 'all' ? 'active' : ''}" onclick="filterErrors('all')">All (${S.errors.length})</button>` + subs.map(s => `<button class="filter-btn ${errFilter === s ? 'active' : ''}" onclick="filterErrors('${s}')">${s} (${S.errors.filter(e => e.subj === s).length})</button>`).join('');
+}
+
+function filterErrors(f) { errFilter = f; renderErrors(); }
+function delError(i) { S.errors.splice(i, 1); save('errors'); renderErrors(); toast('Deleted'); }
+
+// BACKUP
+function exportData() {
+  const d = { v: 7, date: new Date().toISOString(), ...S };
+  const b = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b);
+  a.download = `neetpg-backup-${new Date().toISOString().split('T')[0]}.json`; a.click();
+  toast('Exported!');
+}
+
+function importData(ev) {
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = function (e) {
+    try {
+      const d = JSON.parse(e.target.result);
+      Object.keys(S).forEach(k => { if (d[k] !== undefined) { S[k] = d[k]; save(k); } });
+      renderAll(); toast('Data restored!'); playClick('done');
+    } catch (err) { toast('Invalid file!', 'error'); }
+  };
+  r.readAsText(f); ev.target.value = '';
+}
+
+// SCROLL
+window.addEventListener('scroll', () => { document.getElementById('backToTop').style.display = window.scrollY > 300 ? 'block' : 'none'; });
+
+// RESTORE TIMER
+function restoreTimer() {
+  if (S.timer.running && S.timer.start) {
+    document.getElementById('timerSubject').value = S.timer.subj || 'General';
+    document.getElementById('timerStartBtn').textContent = '⏸ Pause';
+    document.getElementById('timerStartBtn').className = 'timer-btn pause';
+    document.getElementById('timerDisplay').className = 'timer-display-large running';
+    document.getElementById('timerSubjectTag').textContent = '📖 ' + S.timer.subj;
+    timerInt = setInterval(updateTimerDisp, 1000); updateTimerDisp();
+  }
+}
+
+// RENDER ALL
+function renderAll() {
+  renderCurrentStudyBlock(); renderStreak(); renderChecklist(); renderSubjects();
+  renderGTGrid(); renderPerfTable(); renderErrors(); renderTimetable();
+  renderDailySchedules(); renderSatHistory(); renderSessions(); updateStudyHrs();
+}
+
+// INIT APP
+function initApp() {
+  loadLocal(); autoDetectExam(); updateCountdown();
+  setInterval(updateCountdown, 1000);
+  setInterval(updateStudyHrs, 30000);
+  setInterval(() => { renderDailySchedules(); renderCurrentStudyBlock(); }, 60000);
+  populateSelects(); newQuote(); renderAll(); restoreTimer();
+}
 
 // Save before leaving
-window.addEventListener('beforeunload',async()=>{Object.keys(S).forEach(k=>localStorage.setItem('np_'+k,JSON.stringify(S[k])));if(gToken&&!isOffline&&dataDirty){navigator.sendBeacon&&saveToDrive();}});
+window.addEventListener('beforeunload', () => {
+  Object.keys(S).forEach(k => localStorage.setItem('np_' + k, JSON.stringify(S[k])));
+  if (gToken && !isOffline && dataDirty) {
+    try { saveToDrive(); } catch (e) { }
+  }
+});
+
+// Start GIS initialization
+setTimeout(initGIS, 500);
 </script>
+
+<!-- Google Identity Services SDK -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
 </body>
 </html>
